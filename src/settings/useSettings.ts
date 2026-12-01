@@ -116,7 +116,7 @@ export function useSettings() {
     () => localStorage.getItem("nectar-show-update-indicator") !== "false"
   );
   const [timeFormat24h, setTimeFormat24h] = useState(
-    () => localStorage.getItem("nectar-time-format-24h") === "true"
+    () => localStorage.getItem("nectar-time-format-24h") !== "false"
   );
   const [legacyMode, setLegacyMode] = useState(
     () => localStorage.getItem("nectar-legacy-mode") === "true"

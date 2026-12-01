@@ -389,7 +389,7 @@ function App() {
   const [isHovered, setIsHovered] = useState(false);
   const [isReady, setIsReady] = useState(false);
   const [scale, setScale] = useState(() => parseFloat(localStorage.getItem("nectar-scale") || "1.0"));
-  const [timeFormat24h, setTimeFormat24h] = useState(() => localStorage.getItem("nectar-time-format-24h") === "true");
+  const [timeFormat24h, setTimeFormat24h] = useState(() => localStorage.getItem("nectar-time-format-24h") !== "false");
 
 
   const [batteryLevel, setBatteryLevel] = useState(100);
@@ -824,7 +824,7 @@ function App() {
       setSettingsCompactGlowEnabled(getVal("nectar-media-compact-glow-enabled", "true") !== "false");
       setSettingsArtworkTheme(getVal("nectar-media-artwork-theme", "false") === "true");
       setSettingsCornersEnabled(getVal("nectar-corners-enabled", "false") === "true");
-      setTimeFormat24h(getVal("nectar-time-format-24h") === "true");
+      setTimeFormat24h(getVal("nectar-time-format-24h", "true") !== "false");
       setSettingsLegacyMode(getVal("nectar-legacy-mode") === "true");
       setReversePanelScroll(getVal("nectar-notch-scroll-direction") === "up");
       const scrollVolume = getVal("nectar-notch-scroll-volume") === "true";
@@ -1969,6 +1969,7 @@ function App() {
   };
   const shelfDrag = useRef({ active: false, until: 0 });
   const shelfCollapseTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const notchHoverExitTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const shelfHoldsOpen = () => shelfDrag.current.active || Date.now() < shelfDrag.current.until;
   const deferShelfCollapse = () => {
     clearTimeout(shelfCollapseTimer.current);
@@ -1979,6 +1980,8 @@ function App() {
       if (!over) collapseAfterShelfDrag();
     }, wait);
   };
+
+  useEffect(() => () => clearTimeout(notchHoverExitTimer.current), []);
   const shelf = useShelf(windowLabel, isNotchWindow && !settingsLegacyMode && panelShelf, settingsShelfPersist, {
     onDragEnter: () => {
       setIsHovered(true);
@@ -2148,8 +2151,10 @@ function App() {
         <motion.div
           ref={nectarRef}
           className={`nectar ${isHovered ? 'expanded' : ''} ${isImpacted ? 'is-impacted' : ''} ${isPanelOpen ? 'panel-open' : ''}`}
-          onMouseEnter={() => setIsNotchHovered(true)}
-        onMouseLeave={() => setIsNotchHovered(false)}
+          onMouseEnter={() => {
+            clearTimeout(notchHoverExitTimer.current);
+            setIsNotchHovered(true);
+          }}
         onWheel={handleWheel}
         initial={{ y: 250, width: 30.6, height: 44.2, borderTopLeftRadius: 18, borderTopRightRadius: 18, borderBottomLeftRadius: 18, borderBottomRightRadius: 18, scaleX: 1, scaleY: 1, opacity: 0 }}
         animate={{
@@ -2168,8 +2173,10 @@ function App() {
           e.stopPropagation();
         }}
         onHoverStart={() => {
+          clearTimeout(notchHoverExitTimer.current);
           clearTimeout(shelfCollapseTimer.current);
           setIsHovered(true);
+          setIsNotchHovered(true);
           if (nectarMode !== 'shelf') {
             const remembered = settingsRememberMode ? rememberedModeRef.current : null;
             if (agentNeedsYou) setNectarMode('agent');
@@ -2178,19 +2185,24 @@ function App() {
           }
         }}
         onHoverEnd={() => {
-          if (tourActive) return;
-          if (nectarMode === 'shelf' && shelfHoldsOpen()) {
-            deferShelfCollapse();
-            return;
-          }
-          setIsHovered(false);
-          if (nectarMode === 'command-center' || nectarMode === 'calendar') rememberedModeRef.current = nectarMode;
-          const targetMode = mediaInfo.has_media && isPlaying && settingsMusicCompactNotch ? 'music' : 'status';
-          if (nectarMode === 'music') {
-            setNectarMode(targetMode);
-          } else if (nectarMode === 'command-center' || nectarMode === 'calendar' || nectarMode === 'status' || nectarMode === 'shelf' || nectarMode === 'agent') {
-            setNectarMode(targetMode);
-          }
+          clearTimeout(notchHoverExitTimer.current);
+          notchHoverExitTimer.current = setTimeout(async () => {
+            const pointerStillOverNotch = await invoke<boolean>('pointer_over_notch').catch(() => false);
+            if (pointerStillOverNotch || tourActive) return;
+            setIsNotchHovered(false);
+            if (nectarMode === 'shelf' && shelfHoldsOpen()) {
+              deferShelfCollapse();
+              return;
+            }
+            setIsHovered(false);
+            if (nectarMode === 'command-center' || nectarMode === 'calendar') rememberedModeRef.current = nectarMode;
+            const targetMode = mediaInfo.has_media && isPlaying && settingsMusicCompactNotch ? 'music' : 'status';
+            if (nectarMode === 'music') {
+              setNectarMode(targetMode);
+            } else if (nectarMode === 'command-center' || nectarMode === 'calendar' || nectarMode === 'status' || nectarMode === 'shelf' || nectarMode === 'agent') {
+              setNectarMode(targetMode);
+            }
+          }, 90);
         }}
         style={{ originY: 0, ...musicTint }}
         transition={{
