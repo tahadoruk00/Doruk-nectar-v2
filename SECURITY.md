@@ -1,35 +1,27 @@
-# Security policy
+# Güvenlik politikası / Security policy
 
-## Supported versions
+## Türkçe
 
-Only the latest release of Nectar gets security fixes. Nectar updates itself, so most people are on the latest version already. If you are on an older one, update first and check whether the problem is still there.
+Güvenlik açığını herkese açık issue olarak paylaşmayın. GitHub'da bu depo için **Security** sekmesinden özel bir güvenlik bildirimi oluşturun veya depo sahibiyle doğrudan iletişime geçin.
 
-## Reporting a vulnerability
+Bildirimde mümkünse şunlar yer alsın:
 
-Please do not open a public issue for a security problem.
+- Açığın etkisi ve yeniden üretme adımları
+- Küçük bir kanıt veya güvenli proof of concept
+- Doruk ve Windows sürümü
+- Birden çok monitör ya da kurulum biçimi önemliyse ilgili ayrıntı
 
-Report it privately through GitHub: go to the [Security tab](https://github.com/kua8/Nectar/security/advisories/new) and choose **Report a vulnerability**. Only the maintainer can see the report.
+Doruk yerel bir masaüstü uygulamasıdır. Kurucu, güncelleyici, dosya/bağlantı işleme, takvim kimlik bilgileri ve `%APPDATA%` altındaki ayar dosyaları öncelikli güvenlik alanlarıdır. Yalnızca cihazınıza veya Windows hesabınıza zaten tam erişimi olan bir saldırganı gerektiren sorunlar kapsam dışıdır.
 
-Please include:
+## English
 
-- What the problem is and what an attacker could do with it.
-- The steps to reproduce it, or a small proof of concept.
-- Your Nectar version and Windows version.
+Do not report a security vulnerability in a public issue. Create a private security advisory from this repository's **Security** tab, or contact the repository owner directly.
 
-This is a one-person project, so replies are best effort. You should hear back within about a week. Once a fix is released, the advisory is published and you are credited, unless you would rather stay anonymous.
+Where possible, include:
 
-## What counts
+- The impact and steps to reproduce
+- A small, safe proof of concept
+- Your Doruk and Windows versions
+- Relevant multi-monitor or installation details
 
-Nectar runs on your machine, hides the Windows taskbar, installs and updates itself, and reads calendars. These are the areas where a bug matters most:
-
-- The installer, uninstaller and the auto-updater, including how updates are signed and checked.
-- Anything that lets a web page, calendar entry, file or dropped text run code or read files it should not.
-- Calendar passwords and links, which are stored in Windows Credential Manager, and anything that leaks them into `settings.json`, logs or diagnostics.
-- Settings import and export, and the files Nectar writes in `%APPDATA%\com.kua8.nectar`.
-- Privilege problems with the all-users install.
-
-Bugs that need an attacker who already has full control of your account, or issues in Windows itself, are out of scope.
-
-## Dependencies
-
-Nectar depends on Rust crates and npm packages. If you find a vulnerable dependency that affects Nectar, report it the same way.
+Doruk is a local desktop application. The installer, updater, file/link handling, calendar credentials, and settings files under `%APPDATA%` are priority security areas. Issues requiring an attacker who already has full access to your device or Windows account are out of scope.

@@ -1,25 +1,23 @@
-name: Uninstall feedback
-description: Tell us why you removed Nectar (opened from the uninstaller)
-title: "Uninstall feedback"
+name: Kaldırma geri bildirimi / Uninstall feedback
+description: Doruk'u neden kaldırdığınızı paylaşın / Tell us why you removed Doruk
+title: "Kaldırma geri bildirimi / Uninstall feedback"
 labels: ["feedback"]
 body:
   - type: input
     id: reason
     attributes:
-      label: Reason
-      description: Why did you uninstall?
+      label: Neden? / Reason
+      description: Doruk'u neden kaldırdınız? Why did you uninstall Doruk?
     validations:
       required: true
-
   - type: textarea
     id: comment
     attributes:
-      label: What went wrong?
-      description: The more specific, the more useful.
+      label: Ne ters gitti? / What went wrong?
+      description: Ayrıntı ne kadar çoksa o kadar yararlı olur. The more specific, the more useful.
     validations:
       required: true
-
   - type: input
     id: version
     attributes:
-      label: Nectar version
+      label: Doruk sürümü / Doruk version

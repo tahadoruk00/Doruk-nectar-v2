@@ -1,48 +1,43 @@
-# Contributing to Nectar
+# Doruk'a katkı / Contributing to Doruk
 
-Thanks for wanting to help. Bug reports, ideas, translations and pull requests are all welcome.
+## Türkçe
 
-## Before you start
+Hata bildirimleri, fikirler, çeviri düzeltmeleri ve odaklı pull request'ler memnuniyetle karşılanır.
 
-- **Found a bug?** Open an [issue](https://github.com/kua8/Nectar/issues/new/choose) with the bug form. The version, your Windows build, and **Copy Diagnostics** from Settings > Diagnostics make a big difference.
-- **Have a question or an idea?** Start a [discussion](https://github.com/kua8/Nectar/discussions) first, or a feature request if it is concrete.
-- **Want to send a pull request for a new feature?** Please open an issue or discussion first so we can agree on it before you spend time on it. Bug fixes, translations and documentation fixes can go straight to a pull request.
-- **Security problem?** Do not open an issue. Report it privately in the [Security tab](https://github.com/kua8/Nectar?tab=security-ov-file#).
+1. Hata veya özellik isteği için önce [Issues](https://github.com/tahadoruk00/Doruk-nectar-v2/issues) bölümünde benzer bir kayıt olup olmadığını kontrol edin.
+2. Büyük bir özellik öncesinde önce issue açın; küçük hata ve dokümantasyon düzeltmeleri doğrudan pull request olabilir.
+3. Her pull request tek bir konuya odaklansın; neyi ve neden değiştirdiğini, hangi Windows/monitör düzeninde denediğini yazın.
+4. Yeni ya da değişen kullanıcı ayarlarını [SETTINGS.md](SETTINGS.md) belgesine ekleyin. Mevcut `nectar-*` ayar anahtarları geriye dönük uyumluluk nedeniyle korunmaktadır.
+5. Üretilmiş dosyaları, derleme çıktısını veya kişisel ayarları göndermeyin.
 
-## Setting up
+Geliştirme ortamı:
 
-You need [Rust](https://rustup.rs/) and [Bun](https://bun.sh/), on Windows.
-
-```bash
-git clone https://github.com/kua8/Nectar.git
-cd Nectar
+```powershell
+git clone https://github.com/tahadoruk00/Doruk-nectar-v2.git Doruk
+cd Doruk
 bun install
 bun run tauri dev
 ```
 
-Useful checks before you push:
+## English
 
-```bash
-npx tsc --noEmit
-cd src-tauri && cargo test --bin nectar
+Bug reports, ideas, translation fixes, and focused pull requests are welcome.
+
+1. For a bug or feature request, first check [Issues](https://github.com/tahadoruk00/Doruk-nectar-v2/issues) for an existing report.
+2. Open an issue before starting a large feature; small bug and documentation fixes can go directly to a pull request.
+3. Keep each pull request focused. Explain what changed, why, and the Windows/monitor setup you used for testing.
+4. Document new or changed user settings in [SETTINGS.md](SETTINGS.md). Existing `nectar-*` setting keys remain for backwards compatibility.
+5. Do not commit generated files, build output, or personal settings.
+
+Development setup:
+
+```powershell
+git clone https://github.com/tahadoruk00/Doruk-nectar-v2.git Doruk
+cd Doruk
+bun install
+bun run tauri dev
 ```
 
-To try a release build, run `bun run tauri build --no-bundle`. The exe is `src-tauri/target/release/nectar.exe`.
+## Lisans / License
 
-## Pull requests
-
-- Keep one change per pull request. A small, focused change is reviewed much faster.
-- Say what changed and why, and which Windows version and monitor setup you tested on.
-- Test on a real build. Many things, like the dock, the taskbar and the tray flyout, behave differently in a dev server than in the real app.
-- If you add or change a `nectar-*` setting, document it in [SETTINGS.md](SETTINGS.md) in the same pull request.
-- User-facing text goes in `src/locales/en.json`. Add the same keys to the other languages if you can; missing keys fall back to English.
-- Keep code comments to a minimum. Match the style of the code around your change.
-- Do not commit generated files, build output or your own settings.
-
-## Translations
-
-Translations live in `src/locales/<code>.json`. To add a language, add the file, list it in `src/i18n.ts`, and add it to `LOCALES` in `src-tauri/src/i18n.rs` so the tray menu is translated too. A partial translation is fine.
-
-## License
-
-Nectar is licensed under the [GPLv3](LICENSE). By sending a pull request you agree that your contribution is released under the same license. Nectar is a fork of [Bloom](https://github.com/SehajveerSingh2005/bloom) by Sehajveer Singh, and some code is adapted from it.
+Katkı göndererek katkınızın [GPLv3](LICENSE) altında yayımlanmasını kabul etmiş olursunuz. By contributing, you agree to license your contribution under [GPLv3](LICENSE).

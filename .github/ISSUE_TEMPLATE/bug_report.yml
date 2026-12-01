@@ -1,102 +1,84 @@
-name: Bug report
-description: Something in Nectar isn't working the way it should
-title: "[Bug]: "
+name: Hata bildirimi / Bug report
+description: Doruk'ta çalışmayan bir şeyi bildir / Report something that is not working in Doruk
+title: "[Hata / Bug]: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to report this. The more detail you give, the faster it can be fixed.
-        Please search [existing issues](https://github.com/kua8/Nectar/issues) first in case it's already reported.
+        Türkçe veya English yazabilirsiniz. Ayrıntı ne kadar çoksa sorunu çözmek o kadar kolay olur.
+        You can write in Turkish or English. More detail makes the issue easier to fix.
 
+        Lütfen önce [mevcut issue'ları / existing issues](https://github.com/tahadoruk00/Doruk-nectar-v2/issues) kontrol edin.
   - type: textarea
     id: what-happened
     attributes:
-      label: What happened?
-      description: Describe the bug and what you expected to happen instead.
-      placeholder: "The notch stays collapsed when I hover it on my second monitor..."
+      label: Ne oldu? / What happened?
+      description: Hatanın ne olduğunu ve ne beklediğinizi yazın. Describe the bug and what you expected instead.
+      placeholder: "İkinci monitörde notch fare üstüne gelince kapalı kalıyor... / The notch stays collapsed when I hover it on my second monitor..."
     validations:
       required: true
-
   - type: textarea
     id: steps
     attributes:
-      label: Steps to reproduce
-      description: Numbered steps that trigger the problem, starting from a fresh launch if possible.
+      label: Yeniden üretme adımları / Steps to reproduce
+      description: Uygulamayı yeniden açtıktan sonraki adımları numaralandırın. List the steps, ideally from a fresh launch.
       placeholder: |
-        1. Open Nectar
-        2. Move the mouse over the notch
+        1. Doruk'u aç / Open Doruk
+        2. Fareyi notch üzerine götür / Move the mouse over the notch
         3. ...
     validations:
       required: true
-
   - type: dropdown
     id: area
     attributes:
-      label: Which part of Nectar?
+      label: Hangi bölüm? / Which area?
       options:
         - Dock
         - Notch
-        - Control Center
-        - Calendar / calendar sync
-        - Timer / stopwatch
-        - Settings
-        - Installer / uninstaller
-        - Auto-update
-        - Tray
-        - Audio / media
-        - Multiple monitors
-        - Language / translation
-        - Something else
+        - Denetim Merkezi / Control Center
+        - Takvim / Calendar
+        - Sayaç / Timer
+        - Ayarlar / Settings
+        - Kurulum / Installer
+        - Tepsi / Tray
+        - Ses veya medya / Audio or media
+        - Çoklu monitör / Multiple monitors
+        - Başka / Other
     validations:
       required: true
-
   - type: input
     id: version
     attributes:
-      label: Nectar version
-      description: Shown in Settings › About.
-      placeholder: "1.3.1"
+      label: Doruk sürümü / Doruk version
+      description: Ayarlar > Hakkında bölümünde görünür. Shown in Settings > About.
+      placeholder: "0.1.0"
     validations:
       required: true
-
   - type: input
     id: windows
     attributes:
-      label: Windows version
-      description: Press Win+R, type `winver`, and paste the version and build.
+      label: Windows sürümü / Windows version
+      description: Win+R ile `winver` yazıp sürüm ve build bilgisini ekleyin. Press Win+R, type `winver`, and paste the version and build.
       placeholder: "Windows 11 24H2 (build 26100)"
     validations:
       required: true
-
   - type: textarea
     id: displays
     attributes:
-      label: Monitor setup
-      description: Only needed for display, dock or notch problems. Number of monitors, resolution, scaling %, and whether Nectar is set to one monitor or all monitors.
-      placeholder: "2 monitors, 1920x1080 at 100% and 2560x1440 at 150%, All Monitors on"
-
-  - type: textarea
-    id: diagnostics
-    attributes:
-      label: Diagnostics
-      description: Required. In Settings › About, click **Copy Diagnostics** and paste the result here. It includes the Nectar version, Windows build, monitors and recent log, so we don't have to guess. If Nectar won't open, say so here.
-      render: text
-    validations:
-      required: true
-
+      label: Monitör düzeni / Monitor setup
+      description: Görüntü, dock veya notch hatalarında; monitör sayısı, çözünürlük, ölçek ve seçili görünüm modu. For display, dock, or notch issues, include monitor count, resolution, scaling, and selected visibility mode.
   - type: textarea
     id: screenshots
     attributes:
-      label: Screenshots or screen recording
-      description: Drag and drop images or videos here. Especially helpful for visual glitches.
-
+      label: Ekran görüntüsü veya kayıt / Screenshots or recording
+      description: Görselleri veya kısa videoyu buraya sürükleyin. Drag images or a short video here.
   - type: checkboxes
     id: checks
     attributes:
-      label: Before submitting
+      label: Göndermeden önce / Before submitting
       options:
-        - label: I searched existing issues and this hasn't been reported
+        - label: Benzer bir issue aradım / I searched for a similar issue
           required: true
-        - label: I'm on the latest version of Nectar
+        - label: En güncel Doruk sürümünü kullanıyorum / I am using the latest Doruk version
           required: true
