@@ -143,7 +143,7 @@ pub async fn toggle_dock(app: AppHandle, enable: bool) {
         if let Some(w) = app.get_webview_window("dock") {
             let _ = w.hide();
         }
-        if let Some(xid) = crate::x11::find_own_window("Nectar Dock") {
+        if let Some(xid) = crate::x11::find_own_window("Doruk Dock") {
             crate::x11::clear_strut(xid);
         }
         crate::panel::set_visible(true);
@@ -301,12 +301,12 @@ fn open_on_demand(app: &AppHandle, label: &str, url: &str, title: &str, w: f64, 
 
 #[tauri::command]
 pub fn open_settings_window(app: AppHandle) {
-    open_on_demand(&app, "settings", "settings.html", "Nectar Settings", 760.0, 620.0, 620.0, 480.0);
+    open_on_demand(&app, "settings", "settings.html", "Doruk Settings", 760.0, 620.0, 620.0, 480.0);
 }
 
 #[tauri::command]
 pub fn open_calendar_window(app: AppHandle) {
-    open_on_demand(&app, "calendar", "calendar.html", "Nectar Calendar", 880.0, 600.0, 700.0, 480.0);
+    open_on_demand(&app, "calendar", "calendar.html", "Doruk Calendar", 880.0, 600.0, 700.0, 480.0);
 }
 
 #[tauri::command]
@@ -1377,7 +1377,7 @@ pub fn export_settings(app: AppHandle) -> Result<String, String> {
 #[tauri::command]
 pub async fn export_settings_dialog(app: AppHandle) -> Result<bool, String> {
     let json = export_settings(app.clone())?;
-    let Some(path) = app.dialog().file().set_title("Export Nectar Settings").set_file_name("nectar-settings.json").add_filter("JSON", &["json"]).blocking_save_file() else {
+    let Some(path) = app.dialog().file().set_title("Export Doruk Settings").set_file_name("doruk-settings.json").add_filter("JSON", &["json"]).blocking_save_file() else {
         return Ok(false);
     };
     std::fs::write(path.into_path().map_err(|e| e.to_string())?, json).map_err(|e| e.to_string())?;
@@ -1386,7 +1386,7 @@ pub async fn export_settings_dialog(app: AppHandle) -> Result<bool, String> {
 
 #[tauri::command]
 pub async fn import_settings_dialog(app: AppHandle) -> Result<bool, String> {
-    let Some(path) = app.dialog().file().set_title("Import Nectar Settings").add_filter("JSON", &["json"]).blocking_pick_file() else {
+    let Some(path) = app.dialog().file().set_title("Import Doruk Settings").add_filter("JSON", &["json"]).blocking_pick_file() else {
         return Ok(false);
     };
     let path = path.into_path().map_err(|e| e.to_string())?;
@@ -1413,7 +1413,7 @@ pub fn import_settings(app: AppHandle, settings: String) -> Result<(), String> {
 
 pub fn restore_and_exit(app: &AppHandle) {
     SHUTTING_DOWN.store(true, Ordering::Relaxed);
-    if let Some(xid) = crate::x11::find_own_window("Nectar Dock") {
+    if let Some(xid) = crate::x11::find_own_window("Doruk Dock") {
         crate::x11::clear_strut(xid);
     }
     crate::panel::set_visible(true);
@@ -1435,14 +1435,14 @@ pub async fn restart_nectar(handle: AppHandle) {
 #[tauri::command]
 pub async fn uninstall_nectar(handle: AppHandle) -> Result<(), String> {
     let _ = handle;
-    Err("On Linux, remove Nectar with your package manager (for example: sudo apt remove nectar).".into())
+    Err("On Linux, remove Doruk with your package manager (for example: sudo apt remove nectar).".into())
 }
 
 #[tauri::command]
 pub async fn get_diagnostics(app: AppHandle) -> String {
     let info = |k: &str| std::env::var(k).unwrap_or_default();
     format!(
-        "Nectar {} (Linux)\nDesktop: {} / session {}\nX11: {}\nMonitors: {:?}\nWindows tracked: {}\n\n--- log tail ---\n{}",
+        "Doruk {} (Linux)\nDesktop: {} / session {}\nX11: {}\nMonitors: {:?}\nWindows tracked: {}\n\n--- log tail ---\n{}",
         app.package_info().version,
         info("XDG_CURRENT_DESKTOP"),
         info("XDG_SESSION_TYPE"),
@@ -1497,7 +1497,7 @@ pub async fn check_for_updates(force: bool) -> Result<UpdateCheckResult, String>
 
 #[tauri::command]
 pub async fn install_update() -> Result<(), String> {
-    Err("Update Nectar with your package manager on Linux.".into())
+    Err("Update Doruk with your package manager on Linux.".into())
 }
 
 #[tauri::command]

@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "nectar",
+  "productName": "Doruk",
   "version": "1.11.1",
   "identifier": "com.kua8.nectar",
   "build": {
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "nectar",
+        "title": "Doruk",
         "width": 1920,
         "height": 420,
         "x": 0,
@@ -55,7 +55,7 @@
       },
       {
         "label": "dock",
-        "title": "Nectar Dock",
+        "title": "Doruk Dock",
         "url": "dock.html",
         "width": 1920,
         "height": 600,

@@ -236,8 +236,6 @@ function SettingsApp() {
               toggleCompactGlow={settings.toggleCompactGlow}
               artworkThemeEnabled={settings.mediaArtworkThemeEnabled}
               toggleArtworkTheme={settings.toggleArtworkTheme}
-              agentApi={settings.agentApi}
-              toggleAgentApi={settings.toggleAgentApi}
               panelScrollDirection={settings.panelScrollDirection}
               changePanelScrollDirection={settings.changePanelScrollDirection}
               notchScrollVolume={settings.notchScrollVolume}

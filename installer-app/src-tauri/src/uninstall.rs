@@ -45,17 +45,17 @@ fn run_once_key(all_users: bool) -> &'static str {
     }
 }
 
-// Files Nectar itself puts in the install folder (the payload is just nectar.exe)
+// Files Doruk itself puts in the install folder (the payload is still nectar.exe)
 const APP_FILES: &[&str] = &["nectar.exe", "uninstall.exe", ".install-scope"];
 
-// True when the folder belongs to Nectar alone and can be removed as a whole.
+// True when the folder belongs to Doruk alone and can be removed as a whole.
 // The installer extracts straight into the picked folder, so it may be shared (e.g. D:\Apps).
 fn is_dedicated_install_dir(dir: &Path) -> bool {
     let Some(name) = dir.file_name().map(|n| n.to_string_lossy().to_lowercase()) else {
         return false;
     };
 
-    if !name.contains("nectar") {
+    if !name.contains("doruk") && !name.contains("nectar") {
         return false;
     }
 
@@ -123,7 +123,7 @@ pub fn uninstall(install_dir: &Path, all_users: bool, shortcuts: &[PathBuf]) -> 
     let pid = std::process::id();
     let dir_str = install_dir.to_string_lossy().replace('\'', "''");
     let ps_command = if !is_dedicated_install_dir(install_dir) {
-        // Shared folder: remove only Nectar's own files, never the folder
+        // Shared folder: remove only Doruk's own files, never the folder
         remove_app_files_command(install_dir, all_users)
     } else {
         format!(

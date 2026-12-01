@@ -58,7 +58,7 @@ fn handle_exit_signals() {
                 crate::diagnostics::log(&format!("signal {sig}: restoring the panel and exiting"));
                 crate::state::SHUTTING_DOWN.store(true, Ordering::Relaxed);
                 crate::panel::set_visible(true);
-                if let Some(xid) = crate::x11::find_own_window("Nectar Dock") {
+                if let Some(xid) = crate::x11::find_own_window("Doruk Dock") {
                     crate::x11::clear_strut(xid);
                 }
                 let _ = std::fs::remove_file(socket_path());
@@ -253,7 +253,7 @@ pub fn run() {
             if let Ok(dir) = app.path().app_log_dir() {
                 crate::diagnostics::init(dir);
             }
-            crate::diagnostics::log(&format!("Nectar {} starting on Linux", app.package_info().version));
+            crate::diagnostics::log(&format!("Doruk {} starting on Linux", app.package_info().version));
             if !crate::x11::available() {
                 crate::diagnostics::log("no X11 display: window list, focus and click-through need X11 or XWayland");
             }
@@ -319,7 +319,7 @@ pub fn run() {
                     ],
                 )?;
                 let ah = handle.clone();
-                let mut tray = TrayIconBuilder::new().tooltip("Nectar").menu(&menu).on_menu_event(move |_, event| match event.id().as_ref() {
+                let mut tray = TrayIconBuilder::new().tooltip("Doruk").menu(&menu).on_menu_event(move |_, event| match event.id().as_ref() {
                     "quit" => crate::commands::restore_and_exit(&ah),
                     "restart" => {
                         crate::state::SHUTTING_DOWN.store(true, Ordering::Relaxed);
@@ -343,7 +343,7 @@ pub fn run() {
     app.run(|handle, event| {
         if let tauri::RunEvent::Exit = event {
             crate::panel::set_visible(true);
-            if let Some(xid) = crate::x11::find_own_window("Nectar Dock") {
+            if let Some(xid) = crate::x11::find_own_window("Doruk Dock") {
                 crate::x11::clear_strut(xid);
             }
             let _ = std::fs::remove_file(socket_path());

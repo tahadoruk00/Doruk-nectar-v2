@@ -154,7 +154,7 @@ pub fn position_dock(app: &AppHandle, mode: &str) {
     std::thread::spawn(move || {
         // The X window may not be mapped yet right after show().
         for _ in 0..20 {
-            if let Some(xid) = crate::x11::find_own_window("Nectar Dock") {
+            if let Some(xid) = crate::x11::find_own_window("Doruk Dock") {
                 if reserve > 0 {
                     crate::x11::set_strut(xid, 0, reserve + from_bottom, start_x, end_x);
                 } else {

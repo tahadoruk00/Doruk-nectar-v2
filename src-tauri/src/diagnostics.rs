@@ -29,7 +29,7 @@ pub fn init() {
     let _ = LOG_DIR.set(dir);
     install_panic_hook();
     log(&format!(
-        "---- Nectar {} starting (pid {}) ----",
+        "---- Doruk {} starting (pid {}) ----",
         env!("CARGO_PKG_VERSION"),
         std::process::id()
     ));
@@ -209,9 +209,9 @@ pub fn build_report(app: &AppHandle) -> String {
     let hook_age = if last == 0 { "never".to_string() } else { format!("{}ms ago", now - last) };
 
     let report = format!(
-        "Nectar diagnostics\n\
+        "Doruk diagnostics\n\
          ==================\n\
-         Nectar: {version}\n\
+         Doruk: {version}\n\
          Windows: {windows}\n\
          WebView2: {webview}\n\
          GPU: {gpu}\n\

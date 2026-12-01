@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+  <title id="title">Doruk</title>
+  <defs>
+    <linearGradient id="doruk" x1="160" y1="160" x2="900" y2="864" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#effaff"/><stop offset="1" stop-color="#69dfeb"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#doruk)" fill-rule="evenodd" d="M160 160h340c260 0 400 140 400 352S760 864 500 864H160z M310 310h190c200 0 270 80 270 202s-70 202-270 202H310z"/>
+  <path d="m420 610 80-160 70 85 95-70 85 145" fill="none" stroke="#4bdae8" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

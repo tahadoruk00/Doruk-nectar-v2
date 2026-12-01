@@ -981,9 +981,9 @@ body {
   font-weight: 500;
 }
 
-/* Invert Nectar logo / Settings icon in light mode */
+/* Invert Doruk logo / Settings icon in light mode */
 .light-mode .nectar-icon-img {
-  filter: invert(1) brightness(0.15) contrast(1.2);
+  filter: brightness(0.75) saturate(1.35) contrast(1.1);
 }
 
 /* Light mode overrides for Dock */

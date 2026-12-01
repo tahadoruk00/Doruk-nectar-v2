@@ -1033,7 +1033,7 @@ function OverlayApp() {
               transition={{ duration: 2.6, times: [0, 0.3, 0.7, 1], ease: "easeInOut" }}
             />
             <motion.img
-              src="/nectar.png"
+              src="/doruk.png"
               className="splash-logo"
               draggable={false}
               initial={{ scale: 0.82, opacity: 0, y: 10, filter: "blur(14px)" }}
@@ -1050,6 +1050,12 @@ function OverlayApp() {
               }}
               onAnimationComplete={onSplashComplete}
             />
+            <motion.span
+              className="splash-wordmark"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: [0, 1, 1, 0], y: [8, 0, 0, -5] }}
+              transition={{ duration: 2.6, times: [0, 0.24, 0.78, 1], ease: "easeInOut" }}
+            >DORUK</motion.span>
           </motion.div>
         )}
       </AnimatePresence>
@@ -1065,7 +1071,7 @@ function OverlayApp() {
             transition={{ duration: 0.3 }}
           >
             <div className="update-splash-card">
-              <img src="/nectar.png" className="update-splash-logo" alt="Nectar" />
+              <img src="/doruk.png" className="update-splash-logo" alt="Doruk" />
               <p className="update-splash-text">
                 {updateStatus === 'checking' && t("overlay.update.checking")}
                 {updateStatus === 'downloading' && t("overlay.update.downloading", { percent: updateProgress })}

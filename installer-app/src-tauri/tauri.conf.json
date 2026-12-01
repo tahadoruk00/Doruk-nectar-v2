@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Nectar Setup",
+  "productName": "Doruk Setup",
   "version": "1.11.1",
   "identifier": "com.kua8.nectar.installer",
   "build": {
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Nectar Setup",
+        "title": "Doruk Setup",
         "width": 620,
         "height": 560,
         "resizable": false,

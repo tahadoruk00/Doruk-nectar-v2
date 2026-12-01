@@ -555,7 +555,7 @@ fn ask(args: &[String]) {
     }
     let behavior = match decision.as_ref().and_then(|d| d["decision"].as_str()) {
         Some("allow") => serde_json::json!({ "behavior": "allow" }),
-        Some("deny") => serde_json::json!({ "behavior": "deny", "message": "Denied from Nectar" }),
+        Some("deny") => serde_json::json!({ "behavior": "deny", "message": "Denied from Doruk" }),
         _ => return,
     };
     println!("{}", serde_json::json!({ "hookSpecificOutput": { "hookEventName": "PermissionRequest", "decision": behavior } }));
