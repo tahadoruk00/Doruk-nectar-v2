@@ -57,7 +57,7 @@ function SettingsApp() {
     let tries = 0;
     const timer = setInterval(() => {
       tries++;
-      window.dispatchEvent(new Event("nectar-settings-reveal"));
+      window.dispatchEvent(new Event("doruk-settings-reveal"));
       const row = Array.from(document.querySelectorAll<HTMLElement>(".setting-item, .setting-section-header")).find(
         (el) => (el.querySelector(".setting-label") ?? el.querySelector("span"))?.textContent?.trim() === label
       );
@@ -156,8 +156,8 @@ function SettingsApp() {
               lowBatteryThreshold={settings.lowBatteryThreshold}
               hasBattery={settings.hasBattery}
               handleThresholdChange={settings.handleThresholdChange}
-              restartNectar={settings.restartNectar}
-              quitNectar={settings.quitNectar}
+              restartDoruk={settings.restartDoruk}
+              quitDoruk={settings.quitDoruk}
             />
           )}
           {!query.trim() && activeTab === "appearance" && (
@@ -363,7 +363,7 @@ function SettingsApp() {
               handleResetSettings={settings.handleResetSettings}
               uninstallStatus={settings.uninstallStatus}
               uninstallError={settings.uninstallError}
-              handleUninstallNectar={settings.handleUninstallNectar}
+              handleUninstallDoruk={settings.handleUninstallDoruk}
             />
           )}
           {!query.trim() && activeTab === "diagnostics" && <DiagnosticsTab />}

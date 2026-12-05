@@ -207,7 +207,7 @@ jobs:
 
       - name: Build custom installer
         working-directory: installer-app
-        run: npm run tauri build -- --no-bundle
+        run: npm run tauri build --no-bundle
 
       - name: Rename and upload custom installer
         shell: bash

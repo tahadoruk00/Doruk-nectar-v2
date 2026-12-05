@@ -388,18 +388,18 @@ function App() {
   const [dualDayShift, setDualDayShift] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [isReady, setIsReady] = useState(false);
-  const [scale, setScale] = useState(() => parseFloat(localStorage.getItem("nectar-scale") || "1.0"));
-  const [timeFormat24h, setTimeFormat24h] = useState(() => localStorage.getItem("nectar-time-format-24h") !== "false");
+  const [scale, setScale] = useState(() => parseFloat(localStorage.getItem("doruk-scale") || "1.0"));
+  const [timeFormat24h, setTimeFormat24h] = useState(() => localStorage.getItem("doruk-time-format-24h") !== "false");
 
 
   const [batteryLevel, setBatteryLevel] = useState(100);
   const [isCharging, setIsCharging] = useState(false);
   const [batterySecondsLeft, setBatterySecondsLeft] = useState<number | null>(null);
   const [widgetTip, setWidgetTip] = useState<string | null>(null);
-  const [hasBattery, setHasBattery] = useState(() => localStorage.getItem("nectar-has-battery") !== "false");
+  const [hasBattery, setHasBattery] = useState(() => localStorage.getItem("doruk-has-battery") !== "false");
   const [showPowerPulse, setShowPowerPulse] = useState(false);
   const [showLowBatteryPulse, setShowLowBatteryPulse] = useState(false);
-  const [lowBatteryThreshold, setLowBatteryThreshold] = useState(() => parseInt(localStorage.getItem("nectar-low-battery-threshold") || "20"));
+  const [lowBatteryThreshold, setLowBatteryThreshold] = useState(() => parseInt(localStorage.getItem("doruk-low-battery-threshold") || "20"));
   const prevChargingRef = useRef<boolean | null>(null);
   const powerPulseTimeoutRef = useRef<any>(null);
   const lowBatteryPulseShownRef = useRef<boolean>(false);
@@ -415,7 +415,7 @@ function App() {
   }, []);
 
   const [notchMode, setNotchMode] = useState(() => {
-    const raw = localStorage.getItem("nectar-notch-mode") || "fixed";
+    const raw = localStorage.getItem("doruk-notch-mode") || "fixed";
     if (raw === "auto-hide") return "smart";
     return raw;
   });
@@ -471,7 +471,7 @@ function App() {
   const wifiEnabled = wifiStatus?.enabled ?? false;
   const wifiConnected = wifiStatus?.connected ?? false;
   const [bluetoothEnabled, setBluetoothEnabled] = useState(true);
-  const [settingsLegacyMode, setSettingsLegacyMode] = useState(() => localStorage.getItem("nectar-legacy-mode") === "true");
+  const [settingsLegacyMode, setSettingsLegacyMode] = useState(() => localStorage.getItem("doruk-legacy-mode") === "true");
   const [ccView, setCcView] = useState<'main' | 'wifi' | 'bluetooth' | 'audio'>('main');
   const showConnections = !settingsLegacyMode && ccView !== 'main';
   const [lanStatus, setLanStatus] = useState<{ present: boolean; connected: boolean; name: string } | null>(null);
@@ -483,11 +483,11 @@ function App() {
   const [cpuUsage, setCpuUsage] = useState(0);
   const [ramUsage, setRamUsage] = useState(0);
   const [diskSpace, setDiskSpace] = useState(0);
-  const [netWidgetMode, setNetWidgetMode] = useState(() => localStorage.getItem("nectar-net-widget-mode") === "status" ? "status" : "speed");
+  const [netWidgetMode, setNetWidgetMode] = useState(() => localStorage.getItem("doruk-net-widget-mode") === "status" ? "status" : "speed");
   const [netUpSpeed, setNetUpSpeed] = useState(0);
   const [netDownSpeed, setNetDownSpeed] = useState(0);
   const [pingMs, setPingMs] = useState<number | null>(null);
-  const [notchEnabled, setNotchEnabled] = useState(() => localStorage.getItem("nectar-notch-enabled") !== "false");
+  const [notchEnabled, setNotchEnabled] = useState(() => localStorage.getItem("doruk-notch-enabled") !== "false");
   const [statusWidgets, setStatusWidgets] = useState<WidgetConfig>({ left: ["weather"], right: ["battery"] });
 
   const [windowLabel, setWindowLabel] = useState<string>("");
@@ -498,7 +498,7 @@ function App() {
 
   // Update state
   const [updateAvailable, setUpdateAvailable] = useState(false);
-  const [showUpdateIndicator, setShowUpdateIndicator] = useState(() => localStorage.getItem("nectar-show-update-indicator") !== "false");
+  const [showUpdateIndicator, setShowUpdateIndicator] = useState(() => localStorage.getItem("doruk-show-update-indicator") !== "false");
   const [showUpdatePulse, setShowUpdatePulse] = useState(false);
 
   useEffect(() => {
@@ -542,12 +542,12 @@ function App() {
   const [startupAnimating, setStartupAnimating] = useState(false);
 
   const [dockMode, setDockMode] = useState(() => {
-    const raw = localStorage.getItem("nectar-dock-mode") || "smart";
+    const raw = localStorage.getItem("doruk-dock-mode") || "smart";
     if (raw === "auto-hide") return "smart";
     return raw;
   });
   const [dndActive, setDndActive] = useState(false);
-  const [dockEnabled, setDockEnabled] = useState(() => localStorage.getItem("nectar-dock-enabled") !== "false");
+  const [dockEnabled, setDockEnabled] = useState(() => localStorage.getItem("doruk-dock-enabled") !== "false");
   const [isNotchHovered, setIsNotchHovered] = useState(false);
   const [agentActivity, setAgentActivity] = useState<AgentActivity | null>(null);
   const [agentPicks, setAgentPicks] = useState<{ id: number; choices: number[] }>({ id: 0, choices: [] });
@@ -560,12 +560,12 @@ function App() {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [hotkeyHidden, setHotkeyHidden] = useState(false);
   const [interactionState, setInteractionState] = useState<'active' | 'grace' | 'none'>('none');
-  const nectarRef = useRef<HTMLDivElement>(null);
+  const dorukRef = useRef<HTMLDivElement>(null);
   const dockEnabledInitial = useRef(true);
   const dockModeInitial = useRef(true);
   const notchModeInitial = useRef(true);
 
-  const [nectarMode, setNectarMode] = useState<'music' | 'calendar' | 'command-center' | 'status' | 'shelf' | 'agent'>('status');
+  const [dorukMode, setDorukMode] = useState<'music' | 'calendar' | 'command-center' | 'status' | 'shelf' | 'agent'>('status');
   const [tourActive, setTourActive] = useState(false);
 
   const isAnyInteraction = isHovered || isNotchHovered || isEdgeHovered;
@@ -601,8 +601,8 @@ function App() {
   useEffect(() => {
     let lastSent = "";
     const updateRect = () => {
-      if (nectarRef.current && isNotchWindow) {
-        const rect = nectarRef.current.getBoundingClientRect();
+      if (dorukRef.current && isNotchWindow) {
+        const rect = dorukRef.current.getBoundingClientRect();
         const card = tourActive ? document.querySelector('.tour-bar')?.getBoundingClientRect() : undefined;
         const left = card ? Math.min(rect.left, card.left) : rect.left;
         const right = card ? Math.max(rect.right, card.right) : rect.right;
@@ -623,7 +623,7 @@ function App() {
     updateRect();
     window.addEventListener('resize', updateRect);
     const observer = new ResizeObserver(updateRect);
-    if (nectarRef.current) observer.observe(nectarRef.current);
+    if (dorukRef.current) observer.observe(dorukRef.current);
 
     const poll = setVisibleInterval(updateRect, 500);
 
@@ -705,53 +705,53 @@ function App() {
   }, [windowLabel]);
 
   // Settings state
-  const [settingsWeatherEnabled, setSettingsWeatherEnabled] = useState(() => localStorage.getItem("nectar-weather-enabled") !== "false");
-  const [settingsCalendarEnabled, setSettingsCalendarEnabled] = useState(() => localStorage.getItem("nectar-calendar-enabled") !== "false");
+  const [settingsWeatherEnabled, setSettingsWeatherEnabled] = useState(() => localStorage.getItem("doruk-weather-enabled") !== "false");
+  const [settingsCalendarEnabled, setSettingsCalendarEnabled] = useState(() => localStorage.getItem("doruk-calendar-enabled") !== "false");
   const [settingsTimerEnabled, setSettingsTimerEnabled] = useState(
-    () => (localStorage.getItem("nectar-timer-enabled") ?? localStorage.getItem("nectar-calendar-enabled")) !== "false",
+    () => (localStorage.getItem("doruk-timer-enabled") ?? localStorage.getItem("doruk-calendar-enabled")) !== "false",
   );
   const [settingsTimerSoundEnabled, setSettingsTimerSoundEnabled] = useState(
-    () => localStorage.getItem("nectar-timer-sound-enabled") !== "false",
+    () => localStorage.getItem("doruk-timer-sound-enabled") !== "false",
   );
   const [settingsTimerProgressEnabled, setSettingsTimerProgressEnabled] = useState(
-    () => localStorage.getItem("nectar-notch-timer-progress") !== "false",
+    () => localStorage.getItem("doruk-notch-timer-progress") !== "false",
   );
   const [settingsStopwatchEnabled, setSettingsStopwatchEnabled] = useState(
-    () => (localStorage.getItem("nectar-stopwatch-enabled") ?? localStorage.getItem("nectar-calendar-enabled")) !== "false",
+    () => (localStorage.getItem("doruk-stopwatch-enabled") ?? localStorage.getItem("doruk-calendar-enabled")) !== "false",
   );
   const showClockColumn = settingsTimerEnabled || settingsStopwatchEnabled;
-  const [settingsDualClockEnabled, setSettingsDualClockEnabled] = useState(() => localStorage.getItem("nectar-dual-clock-enabled") === "true");
-  const [dualClockZone, setDualClockZone] = useState(() => localStorage.getItem("nectar-dual-clock-zone") || DEFAULT_DUAL_CLOCK_ZONE);
-  const [dualClockLabel, setDualClockLabel] = useState(() => localStorage.getItem("nectar-dual-clock-label") || DEFAULT_DUAL_CLOCK_ZONE);
-  const [settingsDateEnabled, setSettingsDateEnabled] = useState(() => localStorage.getItem("nectar-notch-date-enabled") === "true");
-  const [dateFormat, setDateFormat] = useState<NotchDateFormat>(() => parseNotchDateFormat(localStorage.getItem("nectar-notch-date-format")));
-  const [datePosition, setDatePosition] = useState<NotchDatePosition>(() => parseNotchDatePosition(localStorage.getItem("nectar-notch-date-position")));
+  const [settingsDualClockEnabled, setSettingsDualClockEnabled] = useState(() => localStorage.getItem("doruk-dual-clock-enabled") === "true");
+  const [dualClockZone, setDualClockZone] = useState(() => localStorage.getItem("doruk-dual-clock-zone") || DEFAULT_DUAL_CLOCK_ZONE);
+  const [dualClockLabel, setDualClockLabel] = useState(() => localStorage.getItem("doruk-dual-clock-label") || DEFAULT_DUAL_CLOCK_ZONE);
+  const [settingsDateEnabled, setSettingsDateEnabled] = useState(() => localStorage.getItem("doruk-notch-date-enabled") === "true");
+  const [dateFormat, setDateFormat] = useState<NotchDateFormat>(() => parseNotchDateFormat(localStorage.getItem("doruk-notch-date-format")));
+  const [datePosition, setDatePosition] = useState<NotchDatePosition>(() => parseNotchDatePosition(localStorage.getItem("doruk-notch-date-position")));
   const [dateText, setDateText] = useState("");
   const productivityEnabled = settingsCalendarEnabled || showClockColumn;
-  const [settingsMusicModeEnabled, setSettingsMusicModeEnabled] = useState(() => localStorage.getItem("nectar-music-mode-enabled") !== "false");
-  const [settingsMusicCompactNotch, setSettingsMusicCompactNotch] = useState(() => localStorage.getItem("nectar-music-compact-notch") !== "false");
-  const [settingsScrollVolume, setSettingsScrollVolume] = useState(() => localStorage.getItem("nectar-notch-scroll-volume") === "true");
-  const [reversePanelScroll, setReversePanelScroll] = useState(() => localStorage.getItem("nectar-notch-scroll-direction") === "up");
-  const [settingsShelfPersist, setSettingsShelfPersist] = useState(() => localStorage.getItem("nectar-shelf-persist") === "true");
-  const [settingsRememberMode, setSettingsRememberMode] = useState(() => localStorage.getItem("nectar-notch-remember-mode") === "true");
-  const [panelControlCenter, setPanelControlCenter] = useState(() => localStorage.getItem("nectar-panel-control-center-enabled") !== "false");
-  const [panelShelf, setPanelShelf] = useState(() => localStorage.getItem("nectar-panel-shelf-enabled") !== "false");
-  const [panelStatus, setPanelStatus] = useState(() => localStorage.getItem("nectar-panel-status-enabled") !== "false");
-  const [panelOrder, setPanelOrder] = useState(() => parsePanelOrder(localStorage.getItem("nectar-panel-order")));
-  const [ccLayout, setCcLayout] = useState(() => parseCcLayout(localStorage.getItem("nectar-cc-layout")));
+  const [settingsMusicModeEnabled, setSettingsMusicModeEnabled] = useState(() => localStorage.getItem("doruk-music-mode-enabled") !== "false");
+  const [settingsMusicCompactNotch, setSettingsMusicCompactNotch] = useState(() => localStorage.getItem("doruk-music-compact-notch") !== "false");
+  const [settingsScrollVolume, setSettingsScrollVolume] = useState(() => localStorage.getItem("doruk-notch-scroll-volume") === "true");
+  const [reversePanelScroll, setReversePanelScroll] = useState(() => localStorage.getItem("doruk-notch-scroll-direction") === "up");
+  const [settingsShelfPersist, setSettingsShelfPersist] = useState(() => localStorage.getItem("doruk-shelf-persist") === "true");
+  const [settingsRememberMode, setSettingsRememberMode] = useState(() => localStorage.getItem("doruk-notch-remember-mode") === "true");
+  const [panelControlCenter, setPanelControlCenter] = useState(() => localStorage.getItem("doruk-panel-control-center-enabled") !== "false");
+  const [panelShelf, setPanelShelf] = useState(() => localStorage.getItem("doruk-panel-shelf-enabled") !== "false");
+  const [panelStatus, setPanelStatus] = useState(() => localStorage.getItem("doruk-panel-status-enabled") !== "false");
+  const [panelOrder, setPanelOrder] = useState(() => parsePanelOrder(localStorage.getItem("doruk-panel-order")));
+  const [ccLayout, setCcLayout] = useState(() => parseCcLayout(localStorage.getItem("doruk-cc-layout")));
   const ccResolved = resolveCcLayout(ccLayout);
   const ccStyle = (kind: CcKind, id: string) => {
     const index = ccResolved[kind].indexOf(id);
     return index < 0 ? { display: 'none' as const } : { order: index };
   };
   const rememberedModeRef = useRef<"command-center" | "calendar" | null>(null);
-  const [settingsVisualizerEnabled, setSettingsVisualizerEnabled] = useState(() => localStorage.getItem("nectar-visualizer-enabled") !== "false");
-  const [settingsAlbumArtEnabled, setSettingsAlbumArtEnabled] = useState(() => localStorage.getItem("nectar-media-album-art-enabled") !== "false");
-  const [settingsAmbienceEnabled, setSettingsAmbienceEnabled] = useState(() => localStorage.getItem("nectar-media-ambience-enabled") !== "false");
-  const [settingsCompactGlowEnabled, setSettingsCompactGlowEnabled] = useState(() => localStorage.getItem("nectar-media-compact-glow-enabled") !== "false");
-  const [settingsArtworkTheme, setSettingsArtworkTheme] = useState(() => localStorage.getItem("nectar-media-artwork-theme") === "true");
-  const [settingsCornersEnabled, setSettingsCornersEnabled] = useState(() => localStorage.getItem("nectar-corners-enabled") === "true");
-  const [mediaLayout, setMediaLayout] = useState<'classic' | 'compact'>(() => (localStorage.getItem("nectar-media-layout") as 'classic' | 'compact') || 'classic');
+  const [settingsVisualizerEnabled, setSettingsVisualizerEnabled] = useState(() => localStorage.getItem("doruk-visualizer-enabled") !== "false");
+  const [settingsAlbumArtEnabled, setSettingsAlbumArtEnabled] = useState(() => localStorage.getItem("doruk-media-album-art-enabled") !== "false");
+  const [settingsAmbienceEnabled, setSettingsAmbienceEnabled] = useState(() => localStorage.getItem("doruk-media-ambience-enabled") !== "false");
+  const [settingsCompactGlowEnabled, setSettingsCompactGlowEnabled] = useState(() => localStorage.getItem("doruk-media-compact-glow-enabled") !== "false");
+  const [settingsArtworkTheme, setSettingsArtworkTheme] = useState(() => localStorage.getItem("doruk-media-artwork-theme") === "true");
+  const [settingsCornersEnabled, setSettingsCornersEnabled] = useState(() => localStorage.getItem("doruk-corners-enabled") === "true");
+  const [mediaLayout, setMediaLayout] = useState<'classic' | 'compact'>(() => (localStorage.getItem("doruk-media-layout") as 'classic' | 'compact') || 'classic');
   const [compactVolumeExpanded, setCompactVolumeExpanded] = useState(false);
 
   // Album-art color grading: extract the palette once per artwork URL and cache
@@ -804,51 +804,51 @@ function App() {
         return fallback;
       };
 
-      setSettingsWeatherEnabled(getVal("nectar-weather-enabled", "true") !== "false");
-      setSettingsCalendarEnabled(getVal("nectar-calendar-enabled", "true") !== "false");
-      setSettingsTimerEnabled((getVal("nectar-timer-enabled") ?? getVal("nectar-calendar-enabled", "true")) !== "false");
-      setSettingsTimerSoundEnabled(getVal("nectar-timer-sound-enabled", "true") !== "false");
-      setSettingsStopwatchEnabled((getVal("nectar-stopwatch-enabled") ?? getVal("nectar-calendar-enabled", "true")) !== "false");
-      setSettingsDualClockEnabled(getVal("nectar-dual-clock-enabled", "false") === "true");
-      setDualClockZone(getVal("nectar-dual-clock-zone") || DEFAULT_DUAL_CLOCK_ZONE);
-      setDualClockLabel(getVal("nectar-dual-clock-label") || DEFAULT_DUAL_CLOCK_ZONE);
-      setSettingsDateEnabled(getVal("nectar-notch-date-enabled", "false") === "true");
-      setDateFormat(parseNotchDateFormat(getVal("nectar-notch-date-format")));
-      setDatePosition(parseNotchDatePosition(getVal("nectar-notch-date-position")));
-      setSettingsMusicModeEnabled(getVal("nectar-music-mode-enabled", "true") !== "false");
-      setSettingsMusicCompactNotch(getVal("nectar-music-compact-notch", "true") !== "false");
-      const viz = getVal("nectar-media-visualizer-enabled") ?? getVal("nectar-visualizer-enabled", "true");
+      setSettingsWeatherEnabled(getVal("doruk-weather-enabled", "true") !== "false");
+      setSettingsCalendarEnabled(getVal("doruk-calendar-enabled", "true") !== "false");
+      setSettingsTimerEnabled((getVal("doruk-timer-enabled") ?? getVal("doruk-calendar-enabled", "true")) !== "false");
+      setSettingsTimerSoundEnabled(getVal("doruk-timer-sound-enabled", "true") !== "false");
+      setSettingsStopwatchEnabled((getVal("doruk-stopwatch-enabled") ?? getVal("doruk-calendar-enabled", "true")) !== "false");
+      setSettingsDualClockEnabled(getVal("doruk-dual-clock-enabled", "false") === "true");
+      setDualClockZone(getVal("doruk-dual-clock-zone") || DEFAULT_DUAL_CLOCK_ZONE);
+      setDualClockLabel(getVal("doruk-dual-clock-label") || DEFAULT_DUAL_CLOCK_ZONE);
+      setSettingsDateEnabled(getVal("doruk-notch-date-enabled", "false") === "true");
+      setDateFormat(parseNotchDateFormat(getVal("doruk-notch-date-format")));
+      setDatePosition(parseNotchDatePosition(getVal("doruk-notch-date-position")));
+      setSettingsMusicModeEnabled(getVal("doruk-music-mode-enabled", "true") !== "false");
+      setSettingsMusicCompactNotch(getVal("doruk-music-compact-notch", "true") !== "false");
+      const viz = getVal("doruk-media-visualizer-enabled") ?? getVal("doruk-visualizer-enabled", "true");
       setSettingsVisualizerEnabled(viz !== "false");
-      setSettingsAlbumArtEnabled(getVal("nectar-media-album-art-enabled", "true") !== "false");
-      setSettingsAmbienceEnabled(getVal("nectar-media-ambience-enabled", "true") !== "false");
-      setSettingsCompactGlowEnabled(getVal("nectar-media-compact-glow-enabled", "true") !== "false");
-      setSettingsArtworkTheme(getVal("nectar-media-artwork-theme", "false") === "true");
-      setSettingsCornersEnabled(getVal("nectar-corners-enabled", "false") === "true");
-      setTimeFormat24h(getVal("nectar-time-format-24h", "true") !== "false");
-      setSettingsLegacyMode(getVal("nectar-legacy-mode") === "true");
-      setReversePanelScroll(getVal("nectar-notch-scroll-direction") === "up");
-      const scrollVolume = getVal("nectar-notch-scroll-volume") === "true";
-      localStorage.setItem("nectar-notch-scroll-volume", String(scrollVolume));
+      setSettingsAlbumArtEnabled(getVal("doruk-media-album-art-enabled", "true") !== "false");
+      setSettingsAmbienceEnabled(getVal("doruk-media-ambience-enabled", "true") !== "false");
+      setSettingsCompactGlowEnabled(getVal("doruk-media-compact-glow-enabled", "true") !== "false");
+      setSettingsArtworkTheme(getVal("doruk-media-artwork-theme", "false") === "true");
+      setSettingsCornersEnabled(getVal("doruk-corners-enabled", "false") === "true");
+      setTimeFormat24h(getVal("doruk-time-format-24h", "true") !== "false");
+      setSettingsLegacyMode(getVal("doruk-legacy-mode") === "true");
+      setReversePanelScroll(getVal("doruk-notch-scroll-direction") === "up");
+      const scrollVolume = getVal("doruk-notch-scroll-volume") === "true";
+      localStorage.setItem("doruk-notch-scroll-volume", String(scrollVolume));
       setSettingsScrollVolume(scrollVolume);
 
-      const thresholdStr = getVal("nectar-low-battery-threshold", "20");
+      const thresholdStr = getVal("doruk-low-battery-threshold", "20");
       if (thresholdStr) setLowBatteryThreshold(parseInt(thresholdStr as string));
 
       refreshNotchMode();
       refreshDockMode();
 
       if (windowLabel === 'main') {
-        const firstRun = localStorage.getItem("nectar-first-run") === null;
+        const firstRun = localStorage.getItem("doruk-first-run") === null;
         if (firstRun) {
           invoke<boolean>("get_autostart").then(enabled => {
             if (!enabled) invoke("set_autostart", { enabled: true }).catch(() => { });
           }).catch(() => { });
-          localStorage.setItem("nectar-first-run", "done");
+          localStorage.setItem("doruk-first-run", "done");
         }
-        const rawDockMode = getVal("nectar-dock-mode", "smart") as string;
+        const rawDockMode = getVal("doruk-dock-mode", "smart") as string;
         const dockMode = rawDockMode === "auto-hide" ? "smart" : rawDockMode;
         const syncWindows = async () => {
-          const dockEnabled = getVal("nectar-dock-enabled", "true") === "true";
+          const dockEnabled = getVal("doruk-dock-enabled", "true") === "true";
           const resolvedNotchMode = await invoke<string>('get_notch_mode_for_window').catch(() => "fixed");
           await Promise.all([
             dockEnabled ? invoke("init_dock", { mode: dockMode }) : Promise.resolve(),
@@ -857,7 +857,7 @@ function App() {
           await invoke("sync_appbar");
         };
 
-        const dockEnabled = getVal("nectar-dock-enabled", "true") === "true";
+        const dockEnabled = getVal("doruk-dock-enabled", "true") === "true";
         const runDockInit = () => {
           // 1. Snappy initial sync
           setTimeout(syncWindows, 400);
@@ -890,12 +890,12 @@ function App() {
         runDockInitAfterSplash();
       }
 
-      const scaleVal = getVal("nectar-scale");
+      const scaleVal = getVal("doruk-scale");
       if (scaleVal !== null) setScale(parseFloat(scaleVal));
 
-      setNetWidgetMode(getVal("nectar-net-widget-mode") === "status" ? "status" : "speed");
+      setNetWidgetMode(getVal("doruk-net-widget-mode") === "status" ? "status" : "speed");
 
-      const widgetsVal = getVal("nectar-status-widgets");
+      const widgetsVal = getVal("doruk-status-widgets");
       if (widgetsVal) {
         try {
           const parsed = JSON.parse(widgetsVal);
@@ -960,51 +960,51 @@ function App() {
   // Settings sync — consolidated dispatch for all settings events
   useSettingsSync(
     {
-      "nectar-weather-enabled": setSettingsWeatherEnabled,
-      "nectar-calendar-enabled": setSettingsCalendarEnabled,
-      "nectar-timer-enabled": setSettingsTimerEnabled,
-      "nectar-timer-sound-enabled": setSettingsTimerSoundEnabled,
-      "nectar-notch-timer-progress": setSettingsTimerProgressEnabled,
-      "nectar-stopwatch-enabled": setSettingsStopwatchEnabled,
-      "nectar-dual-clock-enabled": setSettingsDualClockEnabled,
-      "nectar-dual-clock-zone": (value) => setDualClockZone(String(value)),
-      "nectar-dual-clock-label": (value) => setDualClockLabel(String(value)),
-      "nectar-notch-date-enabled": (value) => setSettingsDateEnabled(value === true || value === "true"),
-      "nectar-notch-date-format": (value) => setDateFormat(parseNotchDateFormat(value)),
-      "nectar-notch-date-position": (value) => setDatePosition(parseNotchDatePosition(value)),
-      "nectar-music-mode-enabled": setSettingsMusicModeEnabled,
-      "nectar-music-compact-notch": setSettingsMusicCompactNotch,
-      "nectar-notch-scroll-volume": setSettingsScrollVolume,
-      "nectar-notch-scroll-direction": (v) => setReversePanelScroll(v === "up"),
-      "nectar-shelf-persist": setSettingsShelfPersist,
-      "nectar-notch-remember-mode": setSettingsRememberMode,
-      "nectar-panel-control-center-enabled": (v) => setPanelControlCenter(v !== false && v !== "false"),
-      "nectar-panel-shelf-enabled": (v) => setPanelShelf(v !== false && v !== "false"),
-      "nectar-panel-status-enabled": (v) => setPanelStatus(v !== false && v !== "false"),
-      "nectar-panel-order": (v) => setPanelOrder(parsePanelOrder(v === null ? null : String(v))),
-      "nectar-cc-layout": (v) => setCcLayout(parseCcLayout(v === null ? null : String(v))),
-      "nectar-media-visualizer-enabled": setSettingsVisualizerEnabled,
-      "nectar-visualizer-enabled": setSettingsVisualizerEnabled,
-      "nectar-media-album-art-enabled": setSettingsAlbumArtEnabled,
-      "nectar-media-ambience-enabled": setSettingsAmbienceEnabled,
-      "nectar-media-compact-glow-enabled": setSettingsCompactGlowEnabled,
-      "nectar-media-artwork-theme": setSettingsArtworkTheme,
-      "nectar-media-layout": setMediaLayout,
-      "nectar-corners-enabled": setSettingsCornersEnabled,
-      "nectar-scale": setScale,
-      "nectar-low-battery-threshold": setLowBatteryThreshold,
-      "nectar-dock-enabled": setDockEnabled,
-      "nectar-notch-enabled": (v) => setNotchEnabled(String(v) !== "false"),
-      "nectar-dock-mode": refreshDockMode,
-      "nectar-dock-mode-by-monitor": refreshDockMode,
-      "nectar-dock-monitor-mode": refreshDockMode,
-      "nectar-dock-monitor-id": refreshDockMode,
-      "nectar-notch-mode": refreshNotchMode,
-      "nectar-notch-mode-by-monitor": refreshNotchMode,
-      "nectar-notch-monitor-mode": refreshNotchMode,
-      "nectar-notch-monitor-id": refreshNotchMode,
-      "nectar-net-widget-mode": (value) => setNetWidgetMode(value === "status" ? "status" : "speed"),
-      "nectar-status-widgets": (value) => {
+      "doruk-weather-enabled": setSettingsWeatherEnabled,
+      "doruk-calendar-enabled": setSettingsCalendarEnabled,
+      "doruk-timer-enabled": setSettingsTimerEnabled,
+      "doruk-timer-sound-enabled": setSettingsTimerSoundEnabled,
+      "doruk-notch-timer-progress": setSettingsTimerProgressEnabled,
+      "doruk-stopwatch-enabled": setSettingsStopwatchEnabled,
+      "doruk-dual-clock-enabled": setSettingsDualClockEnabled,
+      "doruk-dual-clock-zone": (value) => setDualClockZone(String(value)),
+      "doruk-dual-clock-label": (value) => setDualClockLabel(String(value)),
+      "doruk-notch-date-enabled": (value) => setSettingsDateEnabled(value === true || value === "true"),
+      "doruk-notch-date-format": (value) => setDateFormat(parseNotchDateFormat(value)),
+      "doruk-notch-date-position": (value) => setDatePosition(parseNotchDatePosition(value)),
+      "doruk-music-mode-enabled": setSettingsMusicModeEnabled,
+      "doruk-music-compact-notch": setSettingsMusicCompactNotch,
+      "doruk-notch-scroll-volume": setSettingsScrollVolume,
+      "doruk-notch-scroll-direction": (v) => setReversePanelScroll(v === "up"),
+      "doruk-shelf-persist": setSettingsShelfPersist,
+      "doruk-notch-remember-mode": setSettingsRememberMode,
+      "doruk-panel-control-center-enabled": (v) => setPanelControlCenter(v !== false && v !== "false"),
+      "doruk-panel-shelf-enabled": (v) => setPanelShelf(v !== false && v !== "false"),
+      "doruk-panel-status-enabled": (v) => setPanelStatus(v !== false && v !== "false"),
+      "doruk-panel-order": (v) => setPanelOrder(parsePanelOrder(v === null ? null : String(v))),
+      "doruk-cc-layout": (v) => setCcLayout(parseCcLayout(v === null ? null : String(v))),
+      "doruk-media-visualizer-enabled": setSettingsVisualizerEnabled,
+      "doruk-visualizer-enabled": setSettingsVisualizerEnabled,
+      "doruk-media-album-art-enabled": setSettingsAlbumArtEnabled,
+      "doruk-media-ambience-enabled": setSettingsAmbienceEnabled,
+      "doruk-media-compact-glow-enabled": setSettingsCompactGlowEnabled,
+      "doruk-media-artwork-theme": setSettingsArtworkTheme,
+      "doruk-media-layout": setMediaLayout,
+      "doruk-corners-enabled": setSettingsCornersEnabled,
+      "doruk-scale": setScale,
+      "doruk-low-battery-threshold": setLowBatteryThreshold,
+      "doruk-dock-enabled": setDockEnabled,
+      "doruk-notch-enabled": (v) => setNotchEnabled(String(v) !== "false"),
+      "doruk-dock-mode": refreshDockMode,
+      "doruk-dock-mode-by-monitor": refreshDockMode,
+      "doruk-dock-monitor-mode": refreshDockMode,
+      "doruk-dock-monitor-id": refreshDockMode,
+      "doruk-notch-mode": refreshNotchMode,
+      "doruk-notch-mode-by-monitor": refreshNotchMode,
+      "doruk-notch-monitor-mode": refreshNotchMode,
+      "doruk-notch-monitor-id": refreshNotchMode,
+      "doruk-net-widget-mode": (value) => setNetWidgetMode(value === "status" ? "status" : "speed"),
+      "doruk-status-widgets": (value) => {
         try {
           const parsed = JSON.parse(value);
           if (parsed && Array.isArray(parsed.left) && Array.isArray(parsed.right)) {
@@ -1012,9 +1012,9 @@ function App() {
           }
         } catch {}
       },
-      "nectar-show-update-indicator": (value) => setShowUpdateIndicator(String(value) === "true"),
-      "nectar-time-format-24h": setTimeFormat24h,
-      "nectar-legacy-mode": setSettingsLegacyMode,
+      "doruk-show-update-indicator": (value) => setShowUpdateIndicator(String(value) === "true"),
+      "doruk-time-format-24h": setTimeFormat24h,
+      "doruk-legacy-mode": setSettingsLegacyMode,
     },
     [windowLabel]
   );
@@ -1024,7 +1024,7 @@ function App() {
     if (windowLabel !== 'main') return;
     if (dockEnabledInitial.current) { dockEnabledInitial.current = false; return; }
     if (dockEnabled) {
-      invoke("init_dock", { mode: localStorage.getItem("nectar-dock-mode") || "smart" });
+      invoke("init_dock", { mode: localStorage.getItem("doruk-dock-mode") || "smart" });
     } else {
       invoke("toggle_dock", { enable: false });
     }
@@ -1049,8 +1049,8 @@ function App() {
   const [tourStep, setTourStep] = useState(0);
   const tourAutoStartedRef = useRef(false);
 
-  const nectarModeRef = useRef(nectarMode);
-  nectarModeRef.current = nectarMode;
+  const dorukModeRef = useRef(dorukMode);
+  dorukModeRef.current = dorukMode;
   const tourLiveRef = useRef({ volume: 0.5, brightness: 50, wifi: false, bluetooth: true, notchMode: 'smart', dockMode: 'smart' });
   tourLiveRef.current = { volume, brightness: currentBrightness, wifi: wifiEnabled, bluetooth: bluetoothEnabled, notchMode, dockMode };
   const tourSnapshotRef = useRef<{ mode: 'music' | 'calendar' | 'command-center' | 'status'; volume: number; brightness: number; wifi: boolean; bluetooth: boolean; notchMode: string; dockMode: string } | null>(null);
@@ -1074,7 +1074,7 @@ function App() {
   tourSignalRef.current = tourSignal;
 
   const startTour = useCallback(() => {
-    const current = nectarModeRef.current;
+    const current = dorukModeRef.current;
     const live = tourLiveRef.current;
     tourSnapshotRef.current = {
       mode: current === 'music' || current === 'calendar' || current === 'command-center' ? current : 'status',
@@ -1084,7 +1084,7 @@ function App() {
     setTourDone(new Set());
     setTourStep(0);
     setIsHovered(true);
-    setNectarMode('status');
+    setDorukMode('status');
     setTourActive(true);
   }, []);
 
@@ -1114,22 +1114,22 @@ function App() {
       }
       if (live.dockMode !== snap.dockMode) {
         setDockMode(snap.dockMode);
-        localStorage.setItem("nectar-dock-mode", snap.dockMode);
-        invoke("save_setting", { key: "nectar-dock-mode", value: snap.dockMode }).catch(() => {});
+        localStorage.setItem("doruk-dock-mode", snap.dockMode);
+        invoke("save_setting", { key: "doruk-dock-mode", value: snap.dockMode }).catch(() => {});
         invoke("change_dock_mode", { mode: snap.dockMode }).catch(() => {});
       }
     }
-    setNectarMode(snap?.mode ?? 'status');
+    setDorukMode(snap?.mode ?? 'status');
     setCcView('main');
     setTourActive(false);
-    localStorage.setItem("nectar-tour-seen", "1");
-    invoke("save_setting", { key: "nectar-tour-seen", value: "1" }).catch(console.error);
+    localStorage.setItem("doruk-tour-seen", "1");
+    invoke("save_setting", { key: "doruk-tour-seen", value: "1" }).catch(console.error);
   }, []);
 
   useEffect(() => {
     if (windowLabel !== 'main' || settingsLegacyMode || !isReady || !isExpanded || tourAutoStartedRef.current) return;
     tourAutoStartedRef.current = true;
-    if (localStorage.getItem("nectar-tour-seen") === "1") return;
+    if (localStorage.getItem("doruk-tour-seen") === "1") return;
     const timer = setTimeout(startTour, 1500);
     return () => clearTimeout(timer);
   }, [windowLabel, settingsLegacyMode, isReady, isExpanded, startTour]);
@@ -1139,7 +1139,7 @@ function App() {
   }, [ccView]);
 
   useEffect(() => {
-    if (tourActive && windowLabel === 'main' && TOUR_STEPS[tourStep].key === 'controlCenter') setNectarMode('command-center');
+    if (tourActive && windowLabel === 'main' && TOUR_STEPS[tourStep].key === 'controlCenter') setDorukMode('command-center');
   }, [tourActive, tourStep, windowLabel]);
 
   useEffect(() => {
@@ -1173,8 +1173,8 @@ function App() {
   }, [windowLabel, startTour]);
 
   useEffect(() => {
-    if (ccView !== 'main' && (!isHovered || nectarMode !== 'command-center')) setCcView('main');
-  }, [ccView, isHovered, nectarMode]);
+    if (ccView !== 'main' && (!isHovered || dorukMode !== 'command-center')) setCcView('main');
+  }, [ccView, isHovered, dorukMode]);
   const caldav = useCaldav();
 
   // Window height is now kept constant to prevent rendering layout lag and sharp corners
@@ -1196,7 +1196,7 @@ function App() {
         : ['command-center', 'status', 'music', 'calendar', 'shelf'];
     const noStatusWidgets = !panelStatus || statusWidgets.left.length + statusWidgets.right.length === 0;
     return modes.filter(m => {
-      if (m === 'status' && noStatusWidgets && nectarMode !== 'status') return false;
+      if (m === 'status' && noStatusWidgets && dorukMode !== 'status') return false;
       if (m === 'music' && (!settingsMusicModeEnabled || !mediaInfo.has_media)) return false;
       if (m === 'calendar' && !productivityEnabled) return false;
       if (m === 'shelf' && (!isNotchWindow || settingsLegacyMode || !panelShelf)) return false;
@@ -1226,14 +1226,14 @@ function App() {
 
     const availableModes = availableNotchModes();
 
-    if (nectarMode === 'agent') { if (availableModes[0]) setNectarMode(availableModes[0]); return; }
-    const currentIndex = availableModes.indexOf(nectarMode);
+    if (dorukMode === 'agent') { if (availableModes[0]) setDorukMode(availableModes[0]); return; }
+    const currentIndex = availableModes.indexOf(dorukMode);
     if (currentIndex === -1) return;
 
     const nextIndex = (currentIndex + direction + availableModes.length) % availableModes.length;
     const nextMode = availableModes[nextIndex];
     manualMusicRef.current = nextMode === 'music';
-    setNectarMode(nextMode);
+    setDorukMode(nextMode);
     tourSignal('panel');
   };
 
@@ -1342,50 +1342,50 @@ function App() {
     }
 
     if (settingsMusicModeEnabled && settingsMusicCompactNotch && mediaInfo.has_media && isPlaying
-        && nectarMode === 'status' && !isHovered && (isNewTrackWhilePlaying || justStartedPlaying)) {
+        && dorukMode === 'status' && !isHovered && (isNewTrackWhilePlaying || justStartedPlaying)) {
       manualMusicRef.current = false;
-      setNectarMode('music');
+      setDorukMode('music');
     }
 
     lastTrackRef.current = mediaInfo.title;
     lastPlayingRef.current = isPlaying;
-  }, [mediaInfo.has_media, isPlaying, mediaInfo.title, settingsMusicModeEnabled, settingsMusicCompactNotch, isHovered, nectarMode, notchMode, triggerEventPeek]);
+  }, [mediaInfo.has_media, isPlaying, mediaInfo.title, settingsMusicModeEnabled, settingsMusicCompactNotch, isHovered, dorukMode, notchMode, triggerEventPeek]);
 
   // Auto-switch back from music if music stops for 5 seconds
   // Skip if user manually scrolled to music mode
   useEffect(() => {
     let timer: any;
-    if (!isPlaying && nectarMode === 'music' && !manualMusicRef.current) {
+    if (!isPlaying && dorukMode === 'music' && !manualMusicRef.current) {
       timer = setTimeout(() => {
-        setNectarMode('status');
+        setDorukMode('status');
       }, 5000);
     }
     return () => clearTimeout(timer);
-  }, [isPlaying, nectarMode]);
+  }, [isPlaying, dorukMode]);
 
   useEffect(() => {
-    if (!productivityEnabled && nectarMode === 'calendar') {
-      setNectarMode('status');
+    if (!productivityEnabled && dorukMode === 'calendar') {
+      setDorukMode('status');
     }
-  }, [productivityEnabled, nectarMode]);
+  }, [productivityEnabled, dorukMode]);
 
   useEffect(() => {
-    if (!settingsMusicModeEnabled && nectarMode === 'music') {
-      setNectarMode('status');
+    if (!settingsMusicModeEnabled && dorukMode === 'music') {
+      setDorukMode('status');
     }
-  }, [settingsMusicModeEnabled, nectarMode]);
+  }, [settingsMusicModeEnabled, dorukMode]);
 
   useEffect(() => {
-    if (!settingsMusicCompactNotch && nectarMode === 'music' && !isHovered) {
-      setNectarMode('status');
+    if (!settingsMusicCompactNotch && dorukMode === 'music' && !isHovered) {
+      setDorukMode('status');
     }
-  }, [settingsMusicCompactNotch, nectarMode, isHovered]);
+  }, [settingsMusicCompactNotch, dorukMode, isHovered]);
 
   useEffect(() => {
-    if (settingsMusicModeEnabled && settingsMusicCompactNotch && mediaInfo.has_media && isPlaying && nectarMode === 'status' && !isHovered) {
-      setNectarMode('music');
+    if (settingsMusicModeEnabled && settingsMusicCompactNotch && mediaInfo.has_media && isPlaying && dorukMode === 'status' && !isHovered) {
+      setDorukMode('music');
     }
-  }, [settingsMusicModeEnabled, settingsMusicCompactNotch, mediaInfo.has_media, isPlaying, nectarMode, isHovered]);
+  }, [settingsMusicModeEnabled, settingsMusicCompactNotch, mediaInfo.has_media, isPlaying, dorukMode, isHovered]);
 
   // Date beside the time. Re-read every 30s so it rolls over at midnight.
   useEffect(() => {
@@ -1418,7 +1418,7 @@ function App() {
 
     // Toggle compact timer view every 5 seconds if running
     let timerToggleInterval: any;
-    if ((isTimerRunning || stopwatch.running) && nectarMode !== 'calendar') {
+    if ((isTimerRunning || stopwatch.running) && dorukMode !== 'calendar') {
       timerToggleInterval = setVisibleInterval(() => {
         setIsCompactTimerVisible(prev => !prev);
       }, 5000);
@@ -1430,7 +1430,7 @@ function App() {
       clearInterval(interval);
       if (timerToggleInterval) clearInterval(timerToggleInterval);
     };
-  }, [isTimerRunning, stopwatch.running, nectarMode, timeFormat24h, settingsDualClockEnabled, dualClockZone]);
+  }, [isTimerRunning, stopwatch.running, dorukMode, timeFormat24h, settingsDualClockEnabled, dualClockZone]);
 
   // Battery API
   useEffect(() => {
@@ -1440,10 +1440,10 @@ function App() {
       try {
         if (import.meta.env.DEV) {
           const saved = (await invoke("load_settings").catch(() => ({}))) as Record<string, unknown>;
-          const fake = String(saved["nectar-debug-battery"] ?? "");
+          const fake = String(saved["doruk-debug-battery"] ?? "");
           if (fake) {
             const [level, charging] = fake.split(",");
-            (window as any).__nectarFakeBattery = true;
+            (window as any).__dorukFakeBattery = true;
             setBatteryLevel(Number(level) || 0);
             setIsCharging(charging === "true");
             setHasBattery(true);
@@ -1520,20 +1520,20 @@ function App() {
 
   // Keep Wi-Fi fresh while the command center is open (keyboard toggle, Windows quick settings).
   useEffect(() => {
-    if (nectarMode !== 'command-center') return;
+    if (dorukMode !== 'command-center') return;
     void refreshWifiStatus();
     const interval = setVisibleInterval(() => void refreshWifiStatus(), 5000);
     return () => clearInterval(interval);
-  }, [nectarMode, refreshWifiStatus]);
+  }, [dorukMode, refreshWifiStatus]);
 
   // Load bluetooth/volume/brightness state on mount
   useEffect(() => {
     invoke<boolean>("get_bluetooth_state").then(setBluetoothEnabled).catch(() => { });
     invoke<boolean>("get_battery_saver_state").then(setBatterySaverEnabled).catch(() => { });
     invoke<boolean>("has_battery").then((present) => {
-      if ((window as any).__nectarFakeBattery) return;
+      if ((window as any).__dorukFakeBattery) return;
       setHasBattery(present);
-      localStorage.setItem("nectar-has-battery", String(present));
+      localStorage.setItem("doruk-has-battery", String(present));
     }).catch(() => { });
     invoke<{ volume: number; is_muted: boolean }>("get_volume_state")
       .then((state) => { setVolume(state.volume); setIsMuted(state.is_muted); })
@@ -1799,8 +1799,8 @@ function App() {
     const nextMode = dockMode === "fixed" ? "smart" : dockMode === "smart" ? "peek" : "fixed";
     setDockMode(nextMode);
     tourSignalRef.current('mode');
-    localStorage.setItem("nectar-dock-mode", nextMode);
-    invoke("save_setting", { key: "nectar-dock-mode", value: nextMode }).catch(console.error);
+    localStorage.setItem("doruk-dock-mode", nextMode);
+    invoke("save_setting", { key: "doruk-dock-mode", value: nextMode }).catch(console.error);
     try {
       await invoke("change_dock_mode", { mode: nextMode });
     } catch (err) {
@@ -1838,7 +1838,7 @@ function App() {
     }
     if (!productivityEnabled) return;
 
-    setNectarMode(prev => {
+    setDorukMode(prev => {
       if (prev === 'calendar') {
         // Return to music mode if media is present and playing and music mode is enabled, otherwise status
         return (settingsMusicModeEnabled && mediaInfo.has_media && isPlaying) ? 'music' : 'status';
@@ -1853,13 +1853,13 @@ function App() {
       resetTimer();
       return;
     }
-    if (nectarMode === 'agent') { const first = availableNotchModes()[0]; if (first) setNectarMode(first); return; }
+    if (dorukMode === 'agent') { const first = availableNotchModes()[0]; if (first) setDorukMode(first); return; }
     const modes = availableNotchModes();
-    const index = modes.indexOf(nectarMode);
+    const index = modes.indexOf(dorukMode);
     if (index === -1 || modes.length < 2) return;
     const next = modes[(index + 1) % modes.length];
     manualMusicRef.current = next === 'music';
-    setNectarMode(next);
+    setDorukMode(next);
   };
 
   const conditionLabel = (condition: string) => {
@@ -1965,7 +1965,7 @@ function App() {
   const collapseAfterShelfDrag = () => {
     setIsHovered(false);
     setIsNotchHovered(false);
-    setNectarMode(mediaInfo.has_media && isPlaying && settingsMusicCompactNotch ? 'music' : 'status');
+    setDorukMode(mediaInfo.has_media && isPlaying && settingsMusicCompactNotch ? 'music' : 'status');
   };
   const shelfDrag = useRef({ active: false, until: 0 });
   const shelfCollapseTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -1986,24 +1986,24 @@ function App() {
     onDragEnter: () => {
       setIsHovered(true);
       setIsNotchHovered(true);
-      setNectarMode('shelf');
+      setDorukMode('shelf');
     },
     onDragLeave: collapseAfterShelfDrag,
-    onDrop: () => setNectarMode('shelf'),
+    onDrop: () => setDorukMode('shelf'),
   });
 
   useEffect(() => {
-    if ((nectarMode === 'command-center' && !panelControlCenter) || (nectarMode === 'shelf' && !panelShelf)) {
-      setNectarMode('status');
+    if ((dorukMode === 'command-center' && !panelControlCenter) || (dorukMode === 'shelf' && !panelShelf)) {
+      setDorukMode('status');
     }
-  }, [nectarMode, panelControlCenter, panelShelf]);
+  }, [dorukMode, panelControlCenter, panelShelf]);
 
   useEffect(() => {
-    if (nectarMode === 'agent' && (!agentActivity || agentActivity.state === 'working' || agentActivity.state === 'tool' || agentActivity.state === 'done')) setNectarMode('status');
-  }, [nectarMode, agentActivity]);
+    if (dorukMode === 'agent' && (!agentActivity || agentActivity.state === 'working' || agentActivity.state === 'tool' || agentActivity.state === 'done')) setDorukMode('status');
+  }, [dorukMode, agentActivity]);
 
   // Music mode shows any time we have media info (playing or paused) and music mode setting is enabled
-  const isMusicMode = mediaInfo.has_media && nectarMode === 'music' && settingsMusicModeEnabled;
+  const isMusicMode = mediaInfo.has_media && dorukMode === 'music' && settingsMusicModeEnabled;
 
   // Second clock beside the time
   const showDualClock = settingsDualClockEnabled && !settingsLegacyMode && dualTime !== "";
@@ -2023,20 +2023,20 @@ function App() {
 
   // Calculate width dynamically based on enabled features
   const agentNeedsYou = !!agentActivity && isNotchWindow && (agentActivity.state === 'needs_input' || agentActivity.state === 'error');
-  const agentWings = !!agentActivity && isNotchWindow && !isHovered && (nectarMode === 'status' || isMusicMode);
+  const agentWings = !!agentActivity && isNotchWindow && !isHovered && (dorukMode === 'status' || isMusicMode);
 
   const getDynamicWidth = () => {
     const widgetsRowWidth = isHovered && statusWidgets.left.length + statusWidgets.right.length > 0
       ? Math.min(200 + Math.max(statusWidgets.left.length, statusWidgets.right.length) * 2 * 65, 530) + dualClockExtra
       : 0;
-    if (nectarMode === 'agent') return 340;
-    if (nectarMode === 'shelf') return Math.max(300, Math.min(120 + shelf.items.length * 70, 460), widgetsRowWidth);
+    if (dorukMode === 'agent') return 340;
+    if (dorukMode === 'shelf') return Math.max(300, Math.min(120 + shelf.items.length * 70, 460), widgetsRowWidth);
     if (isCalendarMode) return Math.max(settingsCalendarEnabled && showClockColumn ? 480 : settingsCalendarEnabled ? 310 : 270, 140 + dualClockExtra, widgetsRowWidth);
-    if (nectarMode === 'command-center' && isHovered) {
+    if (dorukMode === 'command-center' && isHovered) {
       const totalWidgets = Math.max(statusWidgets.left.length, statusWidgets.right.length) * 2;
       return Math.max(390, Math.min(200 + totalWidgets * 65, 530)) + dualClockExtra;
     }
-    if (nectarMode === 'status' && isHovered) {
+    if (dorukMode === 'status' && isHovered) {
       const totalWidgets = Math.max(statusWidgets.left.length, statusWidgets.right.length) * 2;
       return Math.min(200 + totalWidgets * 65, 530) + dualClockExtra;
     }
@@ -2060,7 +2060,7 @@ function App() {
     if (!isExpanded || isHidden) {
       return isImpacted ? 28.9 : 44.2;
     }
-    if (nectarMode === 'agent') {
+    if (dorukMode === 'agent') {
       const ask = agentActivity?.ask;
       const qs = ask?.questions;
       const text = qs ? qs.reduce((a, q) => (q.question.length > a.length ? q.question : a), '') : ask?.detail ?? agentActivity?.detail ?? '';
@@ -2070,9 +2070,9 @@ function App() {
       const base = ask ? 184 : text ? 160 : 130;
       return Math.min(300, base + Math.max(0, lines - 2) * 16);
     }
-    if (nectarMode === 'shelf') return shelf.items.length === 0 ? 96 : 176;
-    if (nectarMode === 'calendar') return settingsCalendarEnabled ? (caldav.connected ? 350 : 310) : 262;
-    if (nectarMode === 'command-center') {
+    if (dorukMode === 'shelf') return shelf.items.length === 0 ? 96 : 176;
+    if (dorukMode === 'calendar') return settingsCalendarEnabled ? (caldav.connected ? 350 : 310) : 262;
+    if (dorukMode === 'command-center') {
       if (!isHovered) return 36;
       const tileRows = Math.ceil(ccResolved.tiles.length / 2);
       const tilesH = tileRows ? tileRows * 42 + (tileRows - 1) * 10 + 14 : 0;
@@ -2080,7 +2080,7 @@ function App() {
       const slidersH = ccResolved.sliders.length ? ccResolved.sliders.length * 22 + (ccResolved.sliders.length - 1) * 12 + 14 : 0;
       return 46 + tilesH + buttonsH + slidersH;
     }
-    if (nectarMode === 'status') return 36;
+    if (dorukMode === 'status') return 36;
     if (isMusicMode && isHovered) {
       const hasProgressBar = (mediaInfo.duration_ms ?? 0) > 0;
       let h = mediaLayout === 'compact' ? (hasProgressBar ? 132 : 116) : 120;
@@ -2092,12 +2092,12 @@ function App() {
     return 36;
   };
 
-  const isCalendarMode = nectarMode === 'calendar';
+  const isCalendarMode = dorukMode === 'calendar';
   // Calendar, command center and shelf are big, dense panels; glass styles thicken the fill for them
-  const isPanelOpen = isHovered && (isCalendarMode || nectarMode === 'command-center' || nectarMode === 'shelf');
+  const isPanelOpen = isHovered && (isCalendarMode || dorukMode === 'command-center' || dorukMode === 'shelf');
 
   // Album tints the whole notch, collapsed pill included. The expanded state
-  // reads --nectar-bg-expanded and the muted/border vars live on :root, so all
+  // reads --doruk-bg-expanded and the muted/border vars live on :root, so all
   // of them have to be overridden or the panel loses the tint when hovered.
   const withAlpha = (color: string, alpha: number | string) => {
     const m = /^rgb\((.+)\)$/.exec(color.trim());
@@ -2106,11 +2106,11 @@ function App() {
   const musicTint =
     isMusicMode && settingsArtworkTheme && musicTheme.background
       ? ({
-          "--nectar-bg": withAlpha(musicTheme.background, "var(--nectar-opacity, 0.8)"),
-          "--nectar-bg-expanded": withAlpha(musicTheme.background, "var(--nectar-opacity-expanded, 0.92)"),
-          "--nectar-text": musicTheme.text,
-          "--nectar-text-muted": withAlpha(musicTheme.text, 0.65),
-          "--nectar-border": withAlpha(musicTheme.text, 0.12),
+          "--doruk-bg": withAlpha(musicTheme.background, "var(--doruk-opacity, 0.8)"),
+          "--doruk-bg-expanded": withAlpha(musicTheme.background, "var(--doruk-opacity-expanded, 0.92)"),
+          "--doruk-text": musicTheme.text,
+          "--doruk-text-muted": withAlpha(musicTheme.text, 0.65),
+          "--doruk-border": withAlpha(musicTheme.text, 0.12),
           "--music-accent": musicTheme.accent,
         } as React.CSSProperties)
       : undefined;
@@ -2120,7 +2120,7 @@ function App() {
     if (mediaLayout === 'compact') {
       setCompactVolumeExpanded(false);
     }
-  }, [isHovered, mediaLayout, nectarMode]);
+  }, [isHovered, mediaLayout, dorukMode]);
 
 
 
@@ -2149,8 +2149,8 @@ function App() {
 
       <div style={{ zoom: scale, width: '100%', display: notchEnabled ? 'flex' : 'none', justifyContent: 'center' }}>
         <motion.div
-          ref={nectarRef}
-          className={`nectar ${isHovered ? 'expanded' : ''} ${isImpacted ? 'is-impacted' : ''} ${isPanelOpen ? 'panel-open' : ''}`}
+          ref={dorukRef}
+          className={`doruk ${isHovered ? 'expanded' : ''} ${isImpacted ? 'is-impacted' : ''} ${isPanelOpen ? 'panel-open' : ''}`}
           onMouseEnter={() => {
             clearTimeout(notchHoverExitTimer.current);
             setIsNotchHovered(true);
@@ -2177,11 +2177,11 @@ function App() {
           clearTimeout(shelfCollapseTimer.current);
           setIsHovered(true);
           setIsNotchHovered(true);
-          if (nectarMode !== 'shelf') {
+          if (dorukMode !== 'shelf') {
             const remembered = settingsRememberMode ? rememberedModeRef.current : null;
-            if (agentNeedsYou) setNectarMode('agent');
-            else if (remembered && availableNotchModes().includes(remembered)) setNectarMode(remembered);
-            else setNectarMode(mediaInfo.has_media && isPlaying ? 'music' : 'status');
+            if (agentNeedsYou) setDorukMode('agent');
+            else if (remembered && availableNotchModes().includes(remembered)) setDorukMode(remembered);
+            else setDorukMode(mediaInfo.has_media && isPlaying ? 'music' : 'status');
           }
         }}
         onHoverEnd={() => {
@@ -2190,17 +2190,17 @@ function App() {
             const pointerStillOverNotch = await invoke<boolean>('pointer_over_notch').catch(() => false);
             if (pointerStillOverNotch || tourActive) return;
             setIsNotchHovered(false);
-            if (nectarMode === 'shelf' && shelfHoldsOpen()) {
+            if (dorukMode === 'shelf' && shelfHoldsOpen()) {
               deferShelfCollapse();
               return;
             }
             setIsHovered(false);
-            if (nectarMode === 'command-center' || nectarMode === 'calendar') rememberedModeRef.current = nectarMode;
+            if (dorukMode === 'command-center' || dorukMode === 'calendar') rememberedModeRef.current = dorukMode;
             const targetMode = mediaInfo.has_media && isPlaying && settingsMusicCompactNotch ? 'music' : 'status';
-            if (nectarMode === 'music') {
-              setNectarMode(targetMode);
-            } else if (nectarMode === 'command-center' || nectarMode === 'calendar' || nectarMode === 'status' || nectarMode === 'shelf' || nectarMode === 'agent') {
-              setNectarMode(targetMode);
+            if (dorukMode === 'music') {
+              setDorukMode(targetMode);
+            } else if (dorukMode === 'command-center' || dorukMode === 'calendar' || dorukMode === 'status' || dorukMode === 'shelf' || dorukMode === 'agent') {
+              setDorukMode(targetMode);
             }
           }, 90);
         }}
@@ -2222,7 +2222,7 @@ function App() {
         <AnimatePresence mode="wait">
           {isExpanded && (
             <motion.div
-              key="nectar-content"
+              key="doruk-content"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -2261,7 +2261,7 @@ function App() {
                         onNextPanel={cycleNotchMode}
                         onLayoutChange={(layout) => {
                           setMediaLayout(layout);
-                          localStorage.setItem("nectar-media-layout", layout);
+                          localStorage.setItem("doruk-media-layout", layout);
                           window.dispatchEvent(new CustomEvent("settings-changed", { detail: { key: "media-layout", value: layout } }));
                         }}
                       />
@@ -2275,7 +2275,7 @@ function App() {
                           onClick={(e) => {
                             e.stopPropagation();
                             setMediaLayout('compact');
-                            localStorage.setItem("nectar-media-layout", "compact");
+                            localStorage.setItem("doruk-media-layout", "compact");
                             window.dispatchEvent(new CustomEvent("settings-changed", { detail: { key: "media-layout", value: "compact" } }));
                           }}
                           style={{ cursor: 'pointer' }}
@@ -2657,7 +2657,7 @@ function App() {
 
               {/* Command Center Panel */}
               <AnimatePresence>
-                {nectarMode === 'command-center' && (
+                {dorukMode === 'command-center' && (
                   <motion.div
                     className="command-center-content-minimal"
                     onClick={e => e.stopPropagation()}
@@ -2797,7 +2797,7 @@ function App() {
                         className="cc-circular-btn"
                         style={ccStyle("buttons", "restart")}
                         {...tip(t("general.restart"))}
-                        onClick={(e) => { e.stopPropagation(); invoke("restart_nectar"); }}
+                        onClick={(e) => { e.stopPropagation(); invoke("restart_doruk"); }}
                       >
                         <ReloadIcon />
                       </button>
@@ -2862,7 +2862,7 @@ function App() {
               </AnimatePresence>
 
               <AnimatePresence>
-                {nectarMode === 'shelf' && (
+                {dorukMode === 'shelf' && (
                   <motion.div
                     key="shelf"
                     initial={{ opacity: 0 }}
@@ -2906,7 +2906,7 @@ function App() {
                       onClose={closeTour}
                       onAction={(id) => {
                         closeTour();
-                        if (id === 'control-center') setNectarMode('command-center');
+                        if (id === 'control-center') setDorukMode('command-center');
                         else openSettingsWindow();
                       }}
                     />
@@ -2915,7 +2915,7 @@ function App() {
               </AnimatePresence>
 
               <AnimatePresence>
-                {nectarMode === 'agent' && agentActivity && (
+                {dorukMode === 'agent' && agentActivity && (
                   <motion.div
                     key="agent-panel"
                     className="agent-panel"
@@ -2930,11 +2930,11 @@ function App() {
                       picks={agentPicks.id === agentActivity.ask?.id ? agentPicks.choices : []}
                       onPick={(choices) => setAgentPicks({ id: agentActivity.ask?.id ?? 0, choices })}
                       onOpen={() => { if (agentActivity.window) invoke('focus_agent_window', { window: agentActivity.window }).catch(() => { }); }}
-                      onDismiss={() => { setAgentActivity(null); setNectarMode('status'); }}
+                      onDismiss={() => { setAgentActivity(null); setDorukMode('status'); }}
                       onAnswer={(allow, choices) => {
                         if (agentActivity.ask) invoke('agent_answer', { id: agentActivity.ask.id, allow, choices }).catch(() => { });
                         setAgentActivity({ ...agentActivity, state: 'working', ask: undefined });
-                        setNectarMode('status');
+                        setDorukMode('status');
                       }}
                     />
                   </motion.div>

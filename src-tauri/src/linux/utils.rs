@@ -47,8 +47,8 @@ pub fn setting_str(key: &str) -> Option<String> {
     }
 }
 
-pub fn get_nectar_scale(app: &tauri::AppHandle) -> f64 {
-    get_setting_str(app, "nectar-scale")
+pub fn get_doruk_scale(app: &tauri::AppHandle) -> f64 {
+    get_setting_str(app, "doruk-scale")
         .and_then(|s| s.parse::<f64>().ok())
         .unwrap_or(1.0)
 }

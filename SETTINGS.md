@@ -13,11 +13,11 @@ Doruk ayarlarının çoğu uygulamadaki **Ayarlar** penceresinden yapılır. Bu 
 
 ### Saat biçimi
 
-Saat varsayılan olarak 24 saat biçimindedir. 12 saat biçimi yalnızca Ayarlar'dan seçildiğinde kullanılır. Teknik ayar anahtarı `nectar-time-format-24h` adını taşır; bu ad, önceki kullanıcı ayarlarıyla uyumluluk için henüz korunmaktadır.
+Saat varsayılan olarak 24 saat biçimindedir. 12 saat biçimi yalnızca Ayarlar'dan seçildiğinde kullanılır. Teknik ayar anahtarı `doruk-time-format-24h` adını taşır; bu ad, önceki kullanıcı ayarlarıyla uyumluluk için henüz korunmaktadır.
 
 ### Yerel veriler
 
-Ayarlar kullanıcının yerel uygulama verisi altında tutulur. İç kimlik ve eski ayar anahtarları geçiş sürecinde `com.kua8.nectar` ve `nectar-*` adlarını görebilir; bunlar kişisel veriyi başka bir hizmete göndermez.
+Ayarlar kullanıcının yerel uygulama verisi altında tutulur. İç kimlik ve eski ayar anahtarları geçiş sürecinde `com.tahadoruk00.doruk` ve `doruk-*` adlarını görebilir; bunlar kişisel veriyi başka bir hizmete göndermez.
 
 ## English
 
@@ -32,8 +32,8 @@ Most Doruk options are available in the in-app **Settings** window. This file is
 
 ### Clock format
 
-The clock uses 24-hour time by default. It switches to 12-hour time only when selected in Settings. The technical key is named `nectar-time-format-24h`; the legacy name is currently retained for compatibility with existing user settings.
+The clock uses 24-hour time by default. It switches to 12-hour time only when selected in Settings. The technical key is named `doruk-time-format-24h`; the legacy name is currently retained for compatibility with existing user settings.
 
 ### Local data
 
-Settings are stored in the user's local app-data area. During the transition, the internal identifier and legacy settings keys may still show `com.kua8.nectar` and `nectar-*`; they do not send personal data to another service.
+Settings are stored in the user's local app-data area. During the transition, the internal identifier and legacy settings keys may still show `com.tahadoruk00.doruk` and `doruk-*`; they do not send personal data to another service.

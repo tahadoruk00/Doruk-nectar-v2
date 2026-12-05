@@ -4,7 +4,7 @@
     "createUpdaterArtifacts": false,
     "targets": ["deb", "appimage"],
     "shortDescription": "A notch and a dock for Linux desktops",
-    "longDescription": "Nectar adds a physics-animated notch with media, calendar and system controls, and a dock that can replace your panel. Works on X11 desktops such as Cinnamon, MATE, Xfce and GNOME on Xorg.",
+    "longDescription": "Doruk adds a physics-animated notch with media, calendar and system controls, and a dock that can replace your panel. Works on X11 desktops such as Cinnamon, MATE, Xfce and GNOME on Xorg.",
     "category": "Utility",
     "linux": {
       "deb": {

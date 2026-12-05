@@ -100,16 +100,16 @@ const fileOf = (p: string) =>
 const isIdentifier = (p: string) => !p.includes('/') && !p.includes('\\');
 
 const isDorukWindow = (app: { name: string; path: string }) =>
-  app.path.toLowerCase().includes('nectar.exe') || app.path.toLowerCase().includes('doruk.exe') || ["doruk", "nectar"].includes(app.name.toLowerCase());
+  app.path.toLowerCase().includes('doruk.exe') || app.path.toLowerCase().includes('doruk.exe') || ["doruk", "doruk"].includes(app.name.toLowerCase());
 
-const NECTAR_MENU_IDS = ["calendar", "settings", "taskmgr", "restart", "clearicons", "quit"];
+const DORUK_MENU_IDS = ["calendar", "settings", "taskmgr", "restart", "clearicons", "quit"];
 
 function parseMenuItems(val: unknown): string[] {
   try {
     const parsed = typeof val === "string" ? JSON.parse(val) : val;
-    return Array.isArray(parsed) ? parsed.filter((id): id is string => NECTAR_MENU_IDS.includes(id)) : NECTAR_MENU_IDS;
+    return Array.isArray(parsed) ? parsed.filter((id): id is string => DORUK_MENU_IDS.includes(id)) : DORUK_MENU_IDS;
   } catch {
-    return NECTAR_MENU_IDS;
+    return DORUK_MENU_IDS;
   }
 }
 
@@ -151,16 +151,16 @@ function hasOpaqueCorners(img: HTMLImageElement): boolean {
   }
 }
 
-function DockAppIcon({ src, alt, nectar }: { src: string | undefined; alt: string; nectar: boolean }) {
+function DockAppIcon({ src, alt, doruk }: { src: string | undefined; alt: string; doruk: boolean }) {
   const [solid, setSolid] = useState(() => (src ? solidIconCache.get(src) ?? false : false));
   return (
     <img
       src={src}
       alt={alt}
-      className={nectar ? 'nectar-icon-img' : solid ? 'solid-icon' : ''}
+      className={doruk ? 'doruk-icon-img' : solid ? 'solid-icon' : ''}
       draggable={false}
       onLoad={(e) => {
-        if (nectar || !src) return;
+        if (doruk || !src) return;
         if (!solidIconCache.has(src)) solidIconCache.set(src, hasOpaqueCorners(e.currentTarget));
         setSolid(solidIconCache.get(src) ?? false);
       }}
@@ -545,32 +545,32 @@ const Dock = memo(function Dock() {
   const iconsRef = useRef<Record<string, string>>({});
   const [, setIconsTick] = useState(0); 
   const [dockMode, setDockMode] = useState(() => {
-    const raw = localStorage.getItem("nectar-dock-mode") || "smart";
+    const raw = localStorage.getItem("doruk-dock-mode") || "smart";
     if (raw === "auto-hide") return "smart";
     return raw;
   });
-  const [dockPreviewEnabled, setDockPreviewEnabled] = useState(() => localStorage.getItem("nectar-dock-preview-enabled") !== "false");
-  const [previewDelay, setPreviewDelay] = useState(() => { const v = localStorage.getItem("nectar-dock-preview-delay"); return v === null ? 300 : Number(v) || 0; });
-  const [hideDelay, setHideDelay] = useState(() => Number(localStorage.getItem("nectar-dock-hide-delay")) || 800);
-  const [dockAttentionEnabled, setDockAttentionEnabled] = useState(() => localStorage.getItem("nectar-dock-attention-enabled") !== "false");
+  const [dockPreviewEnabled, setDockPreviewEnabled] = useState(() => localStorage.getItem("doruk-dock-preview-enabled") !== "false");
+  const [previewDelay, setPreviewDelay] = useState(() => { const v = localStorage.getItem("doruk-dock-preview-delay"); return v === null ? 300 : Number(v) || 0; });
+  const [hideDelay, setHideDelay] = useState(() => Number(localStorage.getItem("doruk-dock-hide-delay")) || 800);
+  const [dockAttentionEnabled, setDockAttentionEnabled] = useState(() => localStorage.getItem("doruk-dock-attention-enabled") !== "false");
   const [attentionWindows, setAttentionWindows] = useState<Set<number>>(() => new Set());
-  const [dockSearchEnabled, setDockSearchEnabled] = useState(() => localStorage.getItem("nectar-dock-search-enabled") !== "false");
-  const [dockCalendarEnabled, setDockCalendarEnabled] = useState(() => localStorage.getItem("nectar-dock-calendar-enabled") !== "false");
-  const [legacyMode, setLegacyMode] = useState(() => localStorage.getItem("nectar-legacy-mode") === "true");
-  const [dockTray, setDockTray] = useState(() => localStorage.getItem("nectar-dock-tray-enabled") !== "false");
-  const [dockTaskView, setDockTaskView] = useState(() => localStorage.getItem("nectar-dock-taskview-enabled") === "true");
-  const [dockShowDesktop, setDockShowDesktop] = useState(() => localStorage.getItem("nectar-dock-show-desktop-corner") === "true");
-  const [dockRecycle, setDockRecycle] = useState(() => localStorage.getItem("nectar-dock-recycle-enabled") === "true");
-  const [dockDrives, setDockDrives] = useState<string[]>(() => parseDrives(localStorage.getItem("nectar-dock-drives")));
-  const [hiddenApps, setHiddenApps] = useState<HiddenApp[]>(() => parseHiddenApps(localStorage.getItem("nectar-dock-hidden-apps")));
-  const [menuItems, setMenuItems] = useState<string[]>(() => parseMenuItems(localStorage.getItem("nectar-dock-menu-items")));
-  const [dockIconOnly, setDockIconOnly] = useState(() => localStorage.getItem("nectar-dock-icon-only") === "true");
-  const [windowIndicator, setWindowIndicator] = useState(() => localStorage.getItem("nectar-dock-indicator") ?? "bar");
-  const [dockAdaptive, setDockAdaptive] = useState(() => localStorage.getItem("nectar-dock-adaptive") === "true");
-  const [floatGap, setFloatGap] = useState(() => Number(localStorage.getItem("nectar-dock-float-gap")) || 0);
-  const [startIcon, setStartIcon] = useState(() => localStorage.getItem("nectar-start-icon") || "default");
+  const [dockSearchEnabled, setDockSearchEnabled] = useState(() => localStorage.getItem("doruk-dock-search-enabled") !== "false");
+  const [dockCalendarEnabled, setDockCalendarEnabled] = useState(() => localStorage.getItem("doruk-dock-calendar-enabled") !== "false");
+  const [legacyMode, setLegacyMode] = useState(() => localStorage.getItem("doruk-legacy-mode") === "true");
+  const [dockTray, setDockTray] = useState(() => localStorage.getItem("doruk-dock-tray-enabled") !== "false");
+  const [dockTaskView, setDockTaskView] = useState(() => localStorage.getItem("doruk-dock-taskview-enabled") === "true");
+  const [dockShowDesktop, setDockShowDesktop] = useState(() => localStorage.getItem("doruk-dock-show-desktop-corner") === "true");
+  const [dockRecycle, setDockRecycle] = useState(() => localStorage.getItem("doruk-dock-recycle-enabled") === "true");
+  const [dockDrives, setDockDrives] = useState<string[]>(() => parseDrives(localStorage.getItem("doruk-dock-drives")));
+  const [hiddenApps, setHiddenApps] = useState<HiddenApp[]>(() => parseHiddenApps(localStorage.getItem("doruk-dock-hidden-apps")));
+  const [menuItems, setMenuItems] = useState<string[]>(() => parseMenuItems(localStorage.getItem("doruk-dock-menu-items")));
+  const [dockIconOnly, setDockIconOnly] = useState(() => localStorage.getItem("doruk-dock-icon-only") === "true");
+  const [windowIndicator, setWindowIndicator] = useState(() => localStorage.getItem("doruk-dock-indicator") ?? "bar");
+  const [dockAdaptive, setDockAdaptive] = useState(() => localStorage.getItem("doruk-dock-adaptive") === "true");
+  const [floatGap, setFloatGap] = useState(() => Number(localStorage.getItem("doruk-dock-float-gap")) || 0);
+  const [startIcon, setStartIcon] = useState(() => localStorage.getItem("doruk-start-icon") || "default");
   const [isMaximized, setIsMaximized] = useState(false);
-  const [dockMixedReorder, setDockMixedReorder] = useState(() => localStorage.getItem("nectar-dock-mixed-reorder") === "true");
+  const [dockMixedReorder, setDockMixedReorder] = useState(() => localStorage.getItem("doruk-dock-mixed-reorder") === "true");
   const [mixedOrder, setMixedOrder] = useState<string[]>([]);
   const [previewData, setPreviewData] = useState<{ id: string, previews: { hwnd: number, title: string, image: string, ratio: number }[] } | null>(null);
   const [isDockHovered, setIsDockHovered] = useState(false);
@@ -582,7 +582,7 @@ const Dock = memo(function Dock() {
   const [renameApp, setRenameApp] = useState<AppInfo | null>(null);
   const [dockNames, setDockNames] = useState<Record<string, string>>(() => {
     try {
-      const parsed = JSON.parse(localStorage.getItem("nectar-dock-names") ?? "{}");
+      const parsed = JSON.parse(localStorage.getItem("doruk-dock-names") ?? "{}");
       return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
     } catch {
       return {};
@@ -590,7 +590,7 @@ const Dock = memo(function Dock() {
   });
   const popupOpen = showAddPopup || !!renameApp;
   const displayName = (app: AppInfo) =>
-    dockNames[itemKey(app)] || (app.path === 'nectar-settings' && app.name === 'Settings' ? t('settings.title') : app.name);
+    dockNames[itemKey(app)] || (app.path === 'doruk-settings' && app.name === 'Settings' ? t('settings.title') : app.name);
   const saveName = (app: AppInfo, name: string) => {
     const key = itemKey(app);
     const next = { ...dockNames };
@@ -599,8 +599,8 @@ const Dock = memo(function Dock() {
     else delete next[key];
     setDockNames(next);
     const value = JSON.stringify(next);
-    localStorage.setItem("nectar-dock-names", value);
-    invoke("save_setting", { key: "nectar-dock-names", value }).catch(console.error);
+    localStorage.setItem("doruk-dock-names", value);
+    invoke("save_setting", { key: "doruk-dock-names", value }).catch(console.error);
     setRenameApp(null);
     invoke('set_menu_open', { open: false, rect: null }).catch(() => {});
   };
@@ -622,7 +622,7 @@ const Dock = memo(function Dock() {
   const toastTimerRef = useRef<any>(null);
   const dockRef = useRef<HTMLDivElement>(null);
   const [popupBottom, setPopupBottom] = useState(56);
-  const [scale, setScale] = useState(() => parseFloat(localStorage.getItem("nectar-scale") || "1.0"));
+  const [scale, setScale] = useState(() => parseFloat(localStorage.getItem("doruk-scale") || "1.0"));
   const [viewportWidth, setViewportWidth] = useState(() => window.innerWidth);
   const pinnedItemsRef = useRef<AppInfo[]>([]);
   const handleAppClickRef = useRef<(app: AppInfo) => void>(() => {});
@@ -767,43 +767,43 @@ const Dock = memo(function Dock() {
 
       refreshDockMode();
 
-      setHideDelay(Number(getVal("nectar-dock-hide-delay", "800")) || 800);
-      setPreviewDelay(Number(getVal("nectar-dock-preview-delay", "300")) || 0);
+      setHideDelay(Number(getVal("doruk-dock-hide-delay", "800")) || 800);
+      setPreviewDelay(Number(getVal("doruk-dock-preview-delay", "300")) || 0);
 
-      const preview = getVal("nectar-dock-preview-enabled", "true");
+      const preview = getVal("doruk-dock-preview-enabled", "true");
       setDockPreviewEnabled(preview === "true");
-      setDockAttentionEnabled(getVal("nectar-dock-attention-enabled", "true") !== "false");
+      setDockAttentionEnabled(getVal("doruk-dock-attention-enabled", "true") !== "false");
 
-      const searchEnabled = getVal("nectar-dock-search-enabled", "true");
+      const searchEnabled = getVal("doruk-dock-search-enabled", "true");
       setDockSearchEnabled(searchEnabled === "true");
 
-      const calendarEnabled = getVal("nectar-dock-calendar-enabled", "true");
+      const calendarEnabled = getVal("doruk-dock-calendar-enabled", "true");
       setDockCalendarEnabled(calendarEnabled === "true");
 
-      setLegacyMode(getVal("nectar-legacy-mode", "false") === "true");
-      setDockTray(getVal("nectar-dock-tray-enabled", "true") !== "false");
-      setDockTaskView(getVal("nectar-dock-taskview-enabled", "false") === "true");
-      setDockShowDesktop(getVal("nectar-dock-show-desktop-corner", "false") === "true");
-      setDockRecycle(getVal("nectar-dock-recycle-enabled", "false") === "true");
-      setDockDrives(parseDrives(getVal("nectar-dock-drives", "[]")));
-      setHiddenApps(parseHiddenApps(getVal("nectar-dock-hidden-apps", "[]")));
-      setMenuItems(parseMenuItems(getVal("nectar-dock-menu-items")));
+      setLegacyMode(getVal("doruk-legacy-mode", "false") === "true");
+      setDockTray(getVal("doruk-dock-tray-enabled", "true") !== "false");
+      setDockTaskView(getVal("doruk-dock-taskview-enabled", "false") === "true");
+      setDockShowDesktop(getVal("doruk-dock-show-desktop-corner", "false") === "true");
+      setDockRecycle(getVal("doruk-dock-recycle-enabled", "false") === "true");
+      setDockDrives(parseDrives(getVal("doruk-dock-drives", "[]")));
+      setHiddenApps(parseHiddenApps(getVal("doruk-dock-hidden-apps", "[]")));
+      setMenuItems(parseMenuItems(getVal("doruk-dock-menu-items")));
 
-      const iconOnly = getVal("nectar-dock-icon-only", "false");
+      const iconOnly = getVal("doruk-dock-icon-only", "false");
       setDockIconOnly(iconOnly === "true");
-      setWindowIndicator(getVal("nectar-dock-indicator", "bar") ?? "bar");
+      setWindowIndicator(getVal("doruk-dock-indicator", "bar") ?? "bar");
 
-      const adaptive = getVal("nectar-dock-adaptive", "false");
+      const adaptive = getVal("doruk-dock-adaptive", "false");
       setDockAdaptive(adaptive === "true");
-      setFloatGap(Number(getVal("nectar-dock-float-gap", "0")) || 0);
+      setFloatGap(Number(getVal("doruk-dock-float-gap", "0")) || 0);
 
-      const startIconVal = getVal("nectar-start-icon", "default") || "default";
+      const startIconVal = getVal("doruk-start-icon", "default") || "default";
       setStartIcon(startIconVal);
 
-      const mixedReorder = getVal("nectar-dock-mixed-reorder", "false");
+      const mixedReorder = getVal("doruk-dock-mixed-reorder", "false");
       setDockMixedReorder(mixedReorder === "true");
 
-      const scaleVal = getVal("nectar-scale");
+      const scaleVal = getVal("doruk-scale");
       if (scaleVal !== null) setScale(parseFloat(scaleVal));
 
       const pinned = await invoke<AppInfo[]>('load_pinned_apps');
@@ -860,31 +860,31 @@ const Dock = memo(function Dock() {
 
   useSettingsSync(
     {
-      "nectar-dock-mode": refreshDockMode,
-      "nectar-dock-mode-by-monitor": refreshDockMode,
-      "nectar-dock-monitor-mode": refreshDockMode,
-      "nectar-dock-monitor-id": refreshDockMode,
-      "nectar-dock-hide-delay": (v) => setHideDelay(Number(v) || 800),
-      "nectar-dock-preview-delay": (v) => setPreviewDelay(Number(v) || 0),
-      "nectar-dock-preview-enabled": setDockPreviewEnabled,
-      "nectar-dock-attention-enabled": (v) => setDockAttentionEnabled(v !== false && v !== "false"),
-      "nectar-dock-search-enabled": setDockSearchEnabled,
-      "nectar-dock-calendar-enabled": setDockCalendarEnabled,
-      "nectar-legacy-mode": setLegacyMode,
-      "nectar-dock-tray-enabled": (v) => setDockTray(v !== false && v !== "false"),
-      "nectar-dock-taskview-enabled": setDockTaskView,
-      "nectar-dock-show-desktop-corner": setDockShowDesktop,
-      "nectar-dock-recycle-enabled": setDockRecycle,
-      "nectar-dock-drives": (v) => setDockDrives(parseDrives(v)),
-      "nectar-dock-hidden-apps": (v) => setHiddenApps(parseHiddenApps(v)),
-      "nectar-dock-menu-items": (v) => setMenuItems(parseMenuItems(v)),
-      "nectar-dock-icon-only": setDockIconOnly,
-      "nectar-dock-indicator": (v) => setWindowIndicator(String(v)),
-      "nectar-dock-adaptive": setDockAdaptive,
-      "nectar-dock-float-gap": (v) => setFloatGap(Number(v) || 0),
-      "nectar-start-icon": setStartIcon,
-      "nectar-dock-mixed-reorder": setDockMixedReorder,
-      "nectar-scale": setScale,
+      "doruk-dock-mode": refreshDockMode,
+      "doruk-dock-mode-by-monitor": refreshDockMode,
+      "doruk-dock-monitor-mode": refreshDockMode,
+      "doruk-dock-monitor-id": refreshDockMode,
+      "doruk-dock-hide-delay": (v) => setHideDelay(Number(v) || 800),
+      "doruk-dock-preview-delay": (v) => setPreviewDelay(Number(v) || 0),
+      "doruk-dock-preview-enabled": setDockPreviewEnabled,
+      "doruk-dock-attention-enabled": (v) => setDockAttentionEnabled(v !== false && v !== "false"),
+      "doruk-dock-search-enabled": setDockSearchEnabled,
+      "doruk-dock-calendar-enabled": setDockCalendarEnabled,
+      "doruk-legacy-mode": setLegacyMode,
+      "doruk-dock-tray-enabled": (v) => setDockTray(v !== false && v !== "false"),
+      "doruk-dock-taskview-enabled": setDockTaskView,
+      "doruk-dock-show-desktop-corner": setDockShowDesktop,
+      "doruk-dock-recycle-enabled": setDockRecycle,
+      "doruk-dock-drives": (v) => setDockDrives(parseDrives(v)),
+      "doruk-dock-hidden-apps": (v) => setHiddenApps(parseHiddenApps(v)),
+      "doruk-dock-menu-items": (v) => setMenuItems(parseMenuItems(v)),
+      "doruk-dock-icon-only": setDockIconOnly,
+      "doruk-dock-indicator": (v) => setWindowIndicator(String(v)),
+      "doruk-dock-adaptive": setDockAdaptive,
+      "doruk-dock-float-gap": (v) => setFloatGap(Number(v) || 0),
+      "doruk-start-icon": setStartIcon,
+      "doruk-dock-mixed-reorder": setDockMixedReorder,
+      "doruk-scale": setScale,
     }
   );
 
@@ -1256,14 +1256,14 @@ const Dock = memo(function Dock() {
     return [...pinned, ...unpinned];
   }, [pinnedApps, activeApps, activeOrder, hiddenApps]);
 
-  const nectarOptionsMenu = () => {
+  const dorukOptionsMenu = () => {
     const on = (id: string) => menuItems.includes(id);
     const hasTop = ["calendar", "settings", "taskmgr", "restart", "clearicons"].some(on);
     if (!hasTop && !on("quit")) return null;
     return (
       <div
         className="menu-item has-submenu"
-        onMouseEnter={() => setActiveSubmenu('nectar')}
+        onMouseEnter={() => setActiveSubmenu('doruk')}
         onMouseLeave={() => setActiveSubmenu(null)}
       >
         {t("dockmenu.options")}
@@ -1272,10 +1272,10 @@ const Dock = memo(function Dock() {
           {on("calendar") && <div className="menu-item" onClick={() => { invoke('open_calendar_window'); closeMenu(); }}>{t("dockmenu.openCalendar")}</div>}
           {on("settings") && <div className="menu-item" onClick={() => { invoke('open_settings_window'); closeMenu(); }}>{t("dockmenu.openSettings")}</div>}
           {on("taskmgr") && <div className="menu-item" onClick={() => { invoke('open_app', { appName: 'taskmgr' }); closeMenu(); }}>{t("dockmenu.taskManager")}</div>}
-          {on("restart") && <div className="menu-item" onClick={() => invoke('restart_nectar')}>{t("general.restart")}</div>}
+          {on("restart") && <div className="menu-item" onClick={() => invoke('restart_doruk')}>{t("general.restart")}</div>}
           {on("clearicons") && <div className="menu-item" onClick={() => { handleClearIconCache(); closeMenu(); }}>{t("dockmenu.clearIconCache")}</div>}
           {hasTop && on("quit") && <div className="menu-divider" />}
-          {on("quit") && <div className="menu-item quit" onClick={() => invoke('quit_nectar')}>{t("general.quit")}</div>}
+          {on("quit") && <div className="menu-item quit" onClick={() => invoke('quit_doruk')}>{t("general.quit")}</div>}
         </div>
       </div>
     );
@@ -1287,8 +1287,8 @@ const Dock = memo(function Dock() {
     const next = [...hiddenApps, { id, name: app.name }];
     setHiddenApps(next);
     const value = JSON.stringify(next);
-    localStorage.setItem("nectar-dock-hidden-apps", value);
-    invoke("save_setting", { key: "nectar-dock-hidden-apps", value }).catch(console.error);
+    localStorage.setItem("doruk-dock-hidden-apps", value);
+    invoke("save_setting", { key: "doruk-dock-hidden-apps", value }).catch(console.error);
     closeMenu();
   };
 
@@ -1673,7 +1673,7 @@ const Dock = memo(function Dock() {
                       handleAppClick(startItem);
                     }}
                   >
-                    <img src={resolveStartIcon(startIcon)} alt="Start" className={startIcon === "default" ? "nectar-icon-img" : "nectar-icon-img start-img"} style={startIcon.startsWith("custom:") ? { borderRadius: "8px" } : undefined} draggable={false} />
+                    <img src={resolveStartIcon(startIcon)} alt="Start" className={startIcon === "default" ? "doruk-icon-img" : "doruk-icon-img start-img"} style={startIcon.startsWith("custom:") ? { borderRadius: "8px" } : undefined} draggable={false} />
                   </motion.div>
                 </motion.div>
               )}
@@ -1834,10 +1834,10 @@ const Dock = memo(function Dock() {
                     const allowPathFallback = !isHost || !app.is_running;
                     const icon = customIcons[cacheKey] || (allowPathFallback && customIcons[app.path]) || iconsRef.current[cacheKey] || (allowPathFallback && iconsRef.current[app.path]) || app.icon;
                     
-                    const isNectarOrSettings = isDorukWindow(app);
+                    const isDorukOrSettings = isDorukWindow(app);
                     
-                    return (icon || isNectarOrSettings) ? (
-                      <DockAppIcon src={isNectarOrSettings ? "/doruk.png" : (icon ?? undefined)} alt={app.name} nectar={isNectarOrSettings} />
+                    return (icon || isDorukOrSettings) ? (
+                      <DockAppIcon src={isDorukOrSettings ? "/doruk.png" : (icon ?? undefined)} alt={app.name} doruk={isDorukOrSettings} />
                     ) : (
                       <div className="fallback-icon">{app.name[0]}</div>
                     );
@@ -1918,9 +1918,9 @@ const Dock = memo(function Dock() {
                         // Running host items skip the shared path fallback, or the browser's icon leaks onto its PWAs.
                     const allowPathFallback = !isHost || !app.is_running;
                     const icon = customIcons[cacheKey] || (allowPathFallback && customIcons[app.path]) || iconsRef.current[cacheKey] || (allowPathFallback && iconsRef.current[app.path]) || app.icon;
-                          const isNectarOrSettings = isDorukWindow(app);
-                          return (icon || isNectarOrSettings) ? (
-                            <DockAppIcon src={isNectarOrSettings ? "/doruk.png" : (icon ?? undefined)} alt={app.name} nectar={isNectarOrSettings} />
+                          const isDorukOrSettings = isDorukWindow(app);
+                          return (icon || isDorukOrSettings) ? (
+                            <DockAppIcon src={isDorukOrSettings ? "/doruk.png" : (icon ?? undefined)} alt={app.name} doruk={isDorukOrSettings} />
                           ) : (
                             <div className="fallback-icon">{app.name[0]}</div>
                           );
@@ -1999,9 +1999,9 @@ const Dock = memo(function Dock() {
                           // Running host items skip the shared path fallback, or the browser's icon leaks onto its PWAs.
                     const allowPathFallback = !isHost || !app.is_running;
                     const icon = customIcons[cacheKey] || (allowPathFallback && customIcons[app.path]) || iconsRef.current[cacheKey] || (allowPathFallback && iconsRef.current[app.path]) || app.icon;
-                          const isNectarOrSettings = isDorukWindow(app);
-                          return (icon || isNectarOrSettings) ? (
-                            <DockAppIcon src={isNectarOrSettings ? "/doruk.png" : (icon ?? undefined)} alt={app.name} nectar={isNectarOrSettings} />
+                          const isDorukOrSettings = isDorukWindow(app);
+                          return (icon || isDorukOrSettings) ? (
+                            <DockAppIcon src={isDorukOrSettings ? "/doruk.png" : (icon ?? undefined)} alt={app.name} doruk={isDorukOrSettings} />
                           ) : (
                             <div className="fallback-icon">{app.name[0]}</div>
                           );
@@ -2104,7 +2104,7 @@ const Dock = memo(function Dock() {
               <div className="menu-item" onClick={() => { setShowAddPopup(true); closeMenu(); }}>
                 {t("dockmenu.addApp")}
               </div>
-              {nectarOptionsMenu()}
+              {dorukOptionsMenu()}
               {contextMenu.app.is_running && (
                 <>
                   <div className="menu-divider" />
@@ -2127,7 +2127,7 @@ const Dock = memo(function Dock() {
               <div className="menu-item" onClick={() => { setShowAddPopup(true); closeMenu(); }}>
                 {t("dockmenu.addApp")}
               </div>
-              {nectarOptionsMenu()}
+              {dorukOptionsMenu()}
             </>
           )}
         </div>

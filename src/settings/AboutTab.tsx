@@ -21,7 +21,7 @@ interface AboutTabProps {
   handleResetSettings: () => void;
   uninstallStatus: string;
   uninstallError?: string;
-  handleUninstallNectar: () => void;
+  handleUninstallDoruk: () => void;
 }
 
 export function AboutTab({
@@ -42,7 +42,7 @@ export function AboutTab({
   handleResetSettings,
   uninstallStatus,
   uninstallError,
-  handleUninstallNectar,
+  handleUninstallDoruk,
 }: AboutTabProps) {
   const t = useT();
 
@@ -194,7 +194,7 @@ export function AboutTab({
           action
           divider={false}
           danger={uninstallStatus === "confirm" || uninstallStatus === "error"}
-          onClick={handleUninstallNectar}
+          onClick={handleUninstallDoruk}
         />
       </div>
 

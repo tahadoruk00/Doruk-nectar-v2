@@ -55,7 +55,7 @@ fn is_dedicated_install_dir(dir: &Path) -> bool {
         return false;
     };
 
-    if !name.contains("doruk") && !name.contains("nectar") {
+    if !name.contains("doruk") && !name.contains("doruk") {
         return false;
     }
 
@@ -90,8 +90,8 @@ fn remove_app_files_command(install_dir: &Path, all_users: bool) -> String {
            if ((& $left).Count) {{ Start-Sleep -Milliseconds 500 }} \
          }}; \
          if ((& $left).Count) {{ \
-           Add-Content (Join-Path $env:TEMP 'nectar-uninstall.log') (\"Could not remove Nectar files from {dir}: \" + ($failed | Out-String)); \
-           New-ItemProperty -Path '{run_once}' -Name 'NectarCleanup' -Value 'cmd /c del /f /q {del_args}' -Force -ErrorAction SilentlyContinue | Out-Null \
+           Add-Content (Join-Path $env:TEMP 'doruk-uninstall.log') (\"Could not remove Doruk files from {dir}: \" + ($failed | Out-String)); \
+           New-ItemProperty -Path '{run_once}' -Name 'DorukCleanup' -Value 'cmd /c del /f /q {del_args}' -Force -ErrorAction SilentlyContinue | Out-Null \
          }}",
         pid = std::process::id(),
         run_once = run_once_key(all_users)
@@ -100,7 +100,7 @@ fn remove_app_files_command(install_dir: &Path, all_users: bool) -> String {
 
 fn remove_logon_task() {
     let _ = std::process::Command::new("schtasks")
-        .args(["/delete", "/tn", "Nectar", "/f"])
+        .args(["/delete", "/tn", "Doruk", "/f"])
         .creation_flags(CREATE_NO_WINDOW)
         .output();
 }
@@ -133,8 +133,8 @@ pub fn uninstall(install_dir: &Path, all_users: bool, shortcuts: &[PathBuf]) -> 
                if (Test-Path -LiteralPath '{dir}') {{ Start-Sleep -Milliseconds 500 }} \
              }}; \
              if (Test-Path -LiteralPath '{dir}') {{ \
-               Add-Content (Join-Path $env:TEMP 'nectar-uninstall.log') (\"Could not remove {dir}: \" + ($failed | Out-String)); \
-               New-ItemProperty -Path '{run_once}' -Name 'NectarCleanup' -Value 'cmd /c rd /s /q \"{dir}\"' -Force -ErrorAction SilentlyContinue | Out-Null \
+               Add-Content (Join-Path $env:TEMP 'doruk-uninstall.log') (\"Could not remove {dir}: \" + ($failed | Out-String)); \
+               New-ItemProperty -Path '{run_once}' -Name 'DorukCleanup' -Value 'cmd /c rd /s /q \"{dir}\"' -Force -ErrorAction SilentlyContinue | Out-Null \
              }}",
             pid = pid,
             dir = dir_str,

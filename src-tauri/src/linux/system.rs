@@ -503,7 +503,7 @@ pub fn processes() -> Vec<ProcessInfo> {
 
 pub fn kill_process(pid: u32) -> Result<(), String> {
     if pid == std::process::id() {
-        return Err("Refusing to end Nectar itself".into());
+        return Err("Refusing to end Doruk itself".into());
     }
     if unsafe { libc::kill(pid as i32, libc::SIGTERM) } == 0 {
         Ok(())

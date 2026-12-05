@@ -13,7 +13,7 @@ use windows::Win32::UI::Shell::{
 use windows::core::{Interface, GUID, PCWSTR};
 use std::path::{Path, PathBuf};
 
-pub const UNINSTALL_SUBKEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Nectar";
+pub const UNINSTALL_SUBKEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Doruk";
 
 pub fn wide(s: &str) -> Vec<u16> {
     s.encode_utf16().chain(std::iter::once(0)).collect()
@@ -100,7 +100,7 @@ fn migrate_start_menu_shortcut(exe: &Path, all_users: bool) {
     else {
         return;
     };
-    let legacy = legacy_dir.join("Nectar.lnk");
+    let legacy = legacy_dir.join("Doruk.lnk");
     if !legacy.exists() {
         return;
     }
@@ -203,7 +203,7 @@ pub fn heal_uninstall_registration() {
         let _ = set_string(hkey, "DisplayName", "Doruk");
         let _ = set_string(hkey, "DisplayIcon", &icon_str);
         let _ = set_string(hkey, "DisplayVersion", env!("CARGO_PKG_VERSION"));
-        let _ = set_string(hkey, "Publisher", "kua8");
+        let _ = set_string(hkey, "Publisher", "tahadoruk00");
         let _ = set_string(hkey, "InstallLocation", &install_location);
         let _ = set_string(hkey, "UninstallString", &uninstall_string);
         let _ = set_dword(hkey, "NoModify", 1);

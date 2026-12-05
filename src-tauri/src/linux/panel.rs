@@ -61,7 +61,7 @@ pub fn set_visible(visible: bool) {
         return;
     }
     if !visible {
-        if crate::utils::setting_str("nectar-linux-hide-panel").as_deref() == Some("false") {
+        if crate::utils::setting_str("doruk-linux-hide-panel").as_deref() == Some("false") {
             return;
         }
         if HIDDEN.swap(true, Ordering::SeqCst) {

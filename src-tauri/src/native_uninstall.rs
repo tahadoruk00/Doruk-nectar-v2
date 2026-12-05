@@ -77,10 +77,10 @@ fn run_hidden(program: &str, args: &[&str]) -> Option<String> {
 }
 
 fn remove_logon_task() {
-    let _ = run_hidden("schtasks", &["/delete", "/tn", "Nectar", "/f"]);
+    let _ = run_hidden("schtasks", &["/delete", "/tn", "Doruk", "/f"]);
 }
 
-fn stop_running_nectar() {
+fn stop_running_doruk() {
     let not_self = format!("PID ne {}", std::process::id());
     let filters = ["/FI", "IMAGENAME eq doruk.exe", "/FI", not_self.as_str()];
 
@@ -105,7 +105,7 @@ fn stop_running_nectar() {
 
 fn restore_taskbar_if_left_hidden() {
     let Ok(appdata) = std::env::var("APPDATA") else { return };
-    let flag: PathBuf = Path::new(&appdata).join("com.kua8.nectar").join("taskbar_hidden.flag");
+    let flag: PathBuf = Path::new(&appdata).join("com.tahadoruk00.doruk").join("taskbar_hidden.flag");
     if flag.exists() {
         crate::utils::set_taskbar_visibility(true, true);
         let _ = std::fs::remove_file(&flag);
@@ -114,9 +114,9 @@ fn restore_taskbar_if_left_hidden() {
 
 fn remove_shortcuts(all_users: bool) {
     let mut lnks = Vec::new();
-    if let Some(d) = start_menu_programs_dir(all_users) { lnks.extend([d.join("Doruk.lnk"), d.join("Nectar.lnk")]); }
-    if let Some(d) = legacy_start_menu_dir(all_users) { lnks.extend([d.join("Doruk.lnk"), d.join("Nectar.lnk")]); }
-    if let Some(d) = desktop_dir(all_users) { lnks.extend([d.join("Doruk.lnk"), d.join("Nectar.lnk")]); }
+    if let Some(d) = start_menu_programs_dir(all_users) { lnks.extend([d.join("Doruk.lnk"), d.join("Doruk.lnk")]); }
+    if let Some(d) = legacy_start_menu_dir(all_users) { lnks.extend([d.join("Doruk.lnk"), d.join("Doruk.lnk")]); }
+    if let Some(d) = desktop_dir(all_users) { lnks.extend([d.join("Doruk.lnk"), d.join("Doruk.lnk")]); }
     for lnk in lnks {
         let _ = std::fs::remove_file(lnk);
     }
@@ -127,28 +127,28 @@ fn remove_registry(all_users: bool) {
         let root = if all_users { HKEY_LOCAL_MACHINE } else { HKEY_CURRENT_USER };
         let subkey_w = wide(UNINSTALL_SUBKEY);
         let _ = RegDeleteTreeW(root, PCWSTR(subkey_w.as_ptr()));
-        let install_key = wide(r"Software\kua8\nectar");
+        let install_key = wide(r"Software\tahadoruk00\doruk");
         let _ = RegDeleteTreeW(root, PCWSTR(install_key.as_ptr()));
 
         let run_key = wide(r"Software\Microsoft\Windows\CurrentVersion\Run");
         let approved_key = wide(r"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run");
-        let value = wide("nectar");
+        let value = wide("doruk");
         let _ = RegDeleteKeyValueW(HKEY_CURRENT_USER, PCWSTR(run_key.as_ptr()), PCWSTR(value.as_ptr()));
         let _ = RegDeleteKeyValueW(HKEY_CURRENT_USER, PCWSTR(approved_key.as_ptr()), PCWSTR(value.as_ptr()));
     }
 }
 
-// Files Nectar itself puts in the install folder (the payload is just nectar.exe)
+// Files Doruk itself puts in the install folder (the payload is just doruk.exe)
 const APP_FILES: &[&str] = &["doruk.exe", "uninstall.exe", ".install-scope"];
 
-// True when the folder belongs to Nectar alone and can be removed as a whole
+// True when the folder belongs to Doruk alone and can be removed as a whole
 fn is_dedicated_install_dir(dir: &Path) -> bool {
     let Some(name) = dir.file_name().map(|n| n.to_string_lossy().to_lowercase()) else {
         return false;
     };
 
-    // Folder name must identify a Nectar install
-    if !name.contains("doruk") && !name.contains("nectar") {
+    // Folder name must identify a Doruk install
+    if !name.contains("doruk") && !name.contains("doruk") {
         return false;
     }
 
@@ -177,8 +177,8 @@ fn remove_dir_command(install_dir: &Path, run_once: &str) -> String {
            if (Test-Path -LiteralPath '{dir}') {{ Start-Sleep -Milliseconds 500 }} \
          }}; \
          if (Test-Path -LiteralPath '{dir}') {{ \
-           Add-Content (Join-Path $env:TEMP 'nectar-uninstall.log') (\"Could not remove {dir}: \" + ($failed | Out-String)); \
-           New-ItemProperty -Path '{run_once}' -Name 'NectarCleanup' -Value 'cmd /c rd /s /q \"{dir}\"' -Force -ErrorAction SilentlyContinue | Out-Null \
+           Add-Content (Join-Path $env:TEMP 'doruk-uninstall.log') (\"Could not remove {dir}: \" + ($failed | Out-String)); \
+           New-ItemProperty -Path '{run_once}' -Name 'DorukCleanup' -Value 'cmd /c rd /s /q \"{dir}\"' -Force -ErrorAction SilentlyContinue | Out-Null \
          }}",
         pid = std::process::id(),
     )
@@ -201,8 +201,8 @@ fn remove_app_files_command(install_dir: &Path, run_once: &str) -> String {
            if ((& $left).Count) {{ Start-Sleep -Milliseconds 500 }} \
          }}; \
          if ((& $left).Count) {{ \
-           Add-Content (Join-Path $env:TEMP 'nectar-uninstall.log') (\"Could not remove Nectar files from {dir}: \" + ($failed | Out-String)); \
-           New-ItemProperty -Path '{run_once}' -Name 'NectarCleanup' -Value 'cmd /c del /f /q {del_args}' -Force -ErrorAction SilentlyContinue | Out-Null \
+           Add-Content (Join-Path $env:TEMP 'doruk-uninstall.log') (\"Could not remove Doruk files from {dir}: \" + ($failed | Out-String)); \
+           New-ItemProperty -Path '{run_once}' -Name 'DorukCleanup' -Value 'cmd /c del /f /q {del_args}' -Force -ErrorAction SilentlyContinue | Out-Null \
          }}",
         pid = std::process::id(),
     )
@@ -229,7 +229,7 @@ pub fn run() {
         return;
     }
 
-    stop_running_nectar();
+    stop_running_doruk();
     restore_taskbar_if_left_hidden();
     remove_logon_task();
     remove_shortcuts(all_users);
@@ -244,7 +244,7 @@ pub fn run() {
     let ps_command = if dedicated {
         remove_dir_command(&install_dir, run_once)
     } else {
-        // Shared folder (e.g. D:\Apps): remove only Nectar's own files, never the folder
+        // Shared folder (e.g. D:\Apps): remove only Doruk's own files, never the folder
         remove_app_files_command(&install_dir, run_once)
     };
     let spawn = |flags: u32| {
@@ -273,9 +273,9 @@ mod tests {
     use super::*;
 
     #[test]
-    fn dedicated_dir_needs_nectar_in_its_name() {
-        assert!(is_dedicated_install_dir(Path::new(r"C:\Users\u\AppData\Local\Programs\Nectar")));
-        assert!(is_dedicated_install_dir(Path::new(r"D:\Apps\nectar-beta")));
+    fn dedicated_dir_needs_doruk_in_its_name() {
+        assert!(is_dedicated_install_dir(Path::new(r"C:\Users\u\AppData\Local\Programs\Doruk")));
+        assert!(is_dedicated_install_dir(Path::new(r"D:\Apps\doruk-beta")));
         assert!(!is_dedicated_install_dir(Path::new(r"D:\Apps")));
     }
 

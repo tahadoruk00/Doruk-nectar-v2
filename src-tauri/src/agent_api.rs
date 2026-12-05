@@ -13,7 +13,7 @@ const MAX_BODY: usize = 8192;
 const MAX_CONNECTIONS: usize = 8;
 const ASK_WAIT: u64 = 120;
 const DETAIL_MAX: usize = 600;
-const SETTING: &str = "nectar-agent-api";
+const SETTING: &str = "doruk-agent-api";
 
 static ACTIVE: AtomicUsize = AtomicUsize::new(0);
 static NEXT_ASK: AtomicU64 = AtomicU64::new(1);
@@ -65,7 +65,7 @@ struct Activity {
 }
 
 pub fn data_dir() -> Option<PathBuf> {
-    std::env::var_os("APPDATA").map(|dir| PathBuf::from(dir).join("com.kua8.nectar"))
+    std::env::var_os("APPDATA").map(|dir| PathBuf::from(dir).join("com.tahadoruk00.doruk"))
 }
 
 fn config_path() -> Option<PathBuf> {
@@ -284,7 +284,7 @@ fn hook_entries(exe: &str) -> Vec<(&'static str, Option<&'static str>, serde_jso
 fn is_ours(group: &serde_json::Value) -> bool {
     group["hooks"].as_array().is_some_and(|hooks| {
         hooks.iter().any(|hook| {
-            hook["args"][0].as_str() == Some("agent") && hook["command"].as_str().is_some_and(|c| c.to_ascii_lowercase().contains("nectar"))
+            hook["args"][0].as_str() == Some("agent") && hook["command"].as_str().is_some_and(|c| c.to_ascii_lowercase().contains("doruk"))
         })
     })
 }
@@ -334,12 +334,12 @@ fn sync_claude_hooks(enable: bool) {
     let Ok(mut out) = serde_json::to_string_pretty(&root) else { return };
     out.push('\n');
     if let Some(text) = &text {
-        let backup = path.with_file_name("settings.json.nectar-backup");
+        let backup = path.with_file_name("settings.json.doruk-backup");
         if !backup.exists() {
             let _ = std::fs::write(&backup, text);
         }
     }
-    let temp = path.with_file_name("settings.json.nectar-tmp");
+    let temp = path.with_file_name("settings.json.doruk-tmp");
     if std::fs::write(&temp, out).is_ok() && std::fs::rename(&temp, &path).is_err() {
         let _ = std::fs::remove_file(&temp);
     }

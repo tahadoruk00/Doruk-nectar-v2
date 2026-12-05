@@ -5,7 +5,7 @@ static LOG_PATH: Mutex<Option<std::path::PathBuf>> = Mutex::new(None);
 
 pub fn init(dir: std::path::PathBuf) {
     let _ = std::fs::create_dir_all(&dir);
-    let path = dir.join("nectar.log");
+    let path = dir.join("doruk.log");
     // Keep the log small: start over once it passes 1 MB.
     if std::fs::metadata(&path).is_ok_and(|m| m.len() > 1024 * 1024) {
         let _ = std::fs::remove_file(&path);

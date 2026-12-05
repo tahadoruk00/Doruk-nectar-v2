@@ -260,13 +260,13 @@ pub async fn start_uninstall(app: tauri::AppHandle) -> Result<(), String> {
     let mut shortcuts = Vec::new();
     for all_users in [false, true] {
         if let Some(dir) = crate::known_folders::start_menu_programs_dir(all_users) {
-            shortcuts.extend([dir.join("Nectar.lnk"), dir.join("Doruk.lnk")]);
+            shortcuts.extend([dir.join("Doruk.lnk"), dir.join("Doruk.lnk")]);
         }
         if let Some(dir) = crate::known_folders::legacy_start_menu_dir(all_users) {
-            shortcuts.extend([dir.join("Nectar.lnk"), dir.join("Doruk.lnk")]);
+            shortcuts.extend([dir.join("Doruk.lnk"), dir.join("Doruk.lnk")]);
         }
         if let Some(dir) = crate::known_folders::desktop_dir(all_users) {
-            shortcuts.extend([dir.join("Nectar.lnk"), dir.join("Doruk.lnk")]);
+            shortcuts.extend([dir.join("Doruk.lnk"), dir.join("Doruk.lnk")]);
         }
     }
 

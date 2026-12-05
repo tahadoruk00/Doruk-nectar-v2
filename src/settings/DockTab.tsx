@@ -24,8 +24,8 @@ const startIconTileStyle = (active: boolean): CSSProperties => ({
   width: "48px",
   height: "48px",
   borderRadius: "12px",
-  border: active ? "2px solid var(--nectar-accent, #007aff)" : "2px solid rgba(255,255,255,0.1)",
-  background: active ? "color-mix(in srgb, var(--nectar-accent, #007aff) 16%, transparent)" : "rgba(255,255,255,0.05)",
+  border: active ? "2px solid var(--doruk-accent, #007aff)" : "2px solid rgba(255,255,255,0.1)",
+  background: active ? "color-mix(in srgb, var(--doruk-accent, #007aff) 16%, transparent)" : "rgba(255,255,255,0.05)",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -208,7 +208,7 @@ export function DockTab({
             )}
 
             {dockMode !== "fixed" && <HideDelay />}
-            {dockMode !== "fixed" && <EdgeArea settingKey="nectar-dock-edge-area" />}
+            {dockMode !== "fixed" && <EdgeArea settingKey="doruk-dock-edge-area" />}
 
             <SettingRow icon={MonitorCheck} label={t("common.showOn")} desc={t("dock.showOn.desc")}>
               <Dropdown

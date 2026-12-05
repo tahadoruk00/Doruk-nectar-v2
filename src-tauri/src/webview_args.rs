@@ -22,7 +22,7 @@ fn settings_file() -> Option<std::path::PathBuf> {
     let appdata = std::env::var_os("APPDATA")?;
     Some(
         std::path::PathBuf::from(appdata)
-            .join("com.kua8.nectar")
+            .join("com.tahadoruk.doruk")
             .join("settings.json"),
     )
 }
@@ -45,7 +45,7 @@ fn flag_enabled(key: &str) -> bool {
 
 pub fn arguments() -> String {
     let mut args = String::from(BASE_ARGS);
-    if flag_enabled("nectar-ram-ultra") {
+    if flag_enabled("doruk-ram-ultra") {
         args.push_str(ULTRA_ARGS);
     }
     args

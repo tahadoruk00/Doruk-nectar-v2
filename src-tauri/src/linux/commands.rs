@@ -87,7 +87,7 @@ pub fn set_window_height(window: Window, height: f64) {
         let _ = window.set_size(tauri::LogicalSize::new(size.width as f64 / scale, height));
         if window.label() == "dock" {
             let app = window.app_handle().clone();
-            let mode = get_setting_str(&app, "nectar-dock-mode").unwrap_or_else(|| "smart".into());
+            let mode = get_setting_str(&app, "doruk-dock-mode").unwrap_or_else(|| "smart".into());
             crate::services::position_dock(&app, &mode);
         }
     }
@@ -117,7 +117,7 @@ pub async fn wait_for_splash() {
 }
 
 fn dock_enabled(app: &AppHandle) -> bool {
-    get_setting_str(app, "nectar-dock-enabled").unwrap_or_else(|| "true".into()) == "true"
+    get_setting_str(app, "doruk-dock-enabled").unwrap_or_else(|| "true".into()) == "true"
 }
 
 #[tauri::command]
@@ -137,7 +137,7 @@ pub async fn init_dock(app: AppHandle, mode: String) {
 #[tauri::command]
 pub async fn toggle_dock(app: AppHandle, enable: bool) {
     if enable {
-        let mode = get_setting_str(&app, "nectar-dock-mode").unwrap_or_else(|| "smart".into());
+        let mode = get_setting_str(&app, "doruk-dock-mode").unwrap_or_else(|| "smart".into());
         init_dock(app, mode).await;
     } else {
         if let Some(w) = app.get_webview_window("dock") {
@@ -153,7 +153,7 @@ pub async fn toggle_dock(app: AppHandle, enable: bool) {
 #[tauri::command]
 pub async fn sync_appbar(app: AppHandle) {
     if dock_enabled(&app) && app.get_webview_window("dock").is_some_and(|w| w.is_visible().unwrap_or(false)) {
-        let mode = get_setting_str(&app, "nectar-dock-mode").unwrap_or_else(|| "smart".into());
+        let mode = get_setting_str(&app, "doruk-dock-mode").unwrap_or_else(|| "smart".into());
         crate::services::position_dock(&app, &mode);
     }
     crate::services::sync_overlay(&app);
@@ -196,7 +196,7 @@ pub fn get_monitors(app: AppHandle) -> Vec<MonitorInfo> {
 }
 
 fn mode_key(kind: &str) -> (&'static str, &'static str) {
-    if kind == "dock" { ("nectar-dock-mode", "smart") } else { ("nectar-notch-mode", "fixed") }
+    if kind == "dock" { ("doruk-dock-mode", "smart") } else { ("doruk-notch-mode", "fixed") }
 }
 
 #[tauri::command]
@@ -213,12 +213,12 @@ pub fn get_notch_mode_for_window() -> String {
 
 #[tauri::command]
 pub fn set_dock_mode_for_window(app: AppHandle, mode: String) -> Result<(), String> {
-    save_setting(app, "nectar-dock-mode".into(), serde_json::Value::String(mode))
+    save_setting(app, "doruk-dock-mode".into(), serde_json::Value::String(mode))
 }
 
 #[tauri::command]
 pub fn set_notch_mode_for_window(app: AppHandle, mode: String) -> Result<(), String> {
-    save_setting(app, "nectar-notch-mode".into(), serde_json::Value::String(mode))
+    save_setting(app, "doruk-notch-mode".into(), serde_json::Value::String(mode))
 }
 
 // ---------------------------------------------------------------- overlay / splash
@@ -574,7 +574,7 @@ pub async fn focus_window(hwnd: isize) {
             crate::diagnostics::log(&format!("focus: restored {win:#x}"));
             return;
         }
-        // If Nectar itself took focus from the click, the window that had it before counts.
+        // If Doruk itself took focus from the click, the window that had it before counts.
         let active = crate::x11::active_window();
         let in_front = active == Some(win)
             || (active.is_some_and(|a| crate::x11::window_pid(a) == Some(std::process::id()))
@@ -691,7 +691,7 @@ pub async fn open_app(app: AppHandle, window: Window, app_name: String, args: Op
         "taskmgr" => {
             std::thread::spawn(|| open_first(&[("gnome-system-monitor", &[]), ("mate-system-monitor", &[]), ("xfce4-taskmanager", &[]), ("ksysguard", &[])]));
         }
-        "nectar-settings" => open_settings_window(app),
+        "doruk-settings" => open_settings_window(app),
         _ => {
             std::thread::spawn(move || {
                 if !crate::desktop::launch(&app_name, args.as_deref()) {
@@ -756,7 +756,7 @@ fn icon_for(path: &str, name: Option<&str>, hwnd: Option<isize>) -> Option<Strin
 
 #[tauri::command]
 pub async fn get_app_icon(app: AppHandle, path: String, name: Option<String>, hwnd: Option<isize>) -> Result<Option<String>, String> {
-    if path == "nectar-settings" {
+    if path == "doruk-settings" {
         return Ok(crate::desktop::icon_data_url("preferences-system", 128));
     }
     let custom = custom_icons(&app);
@@ -875,7 +875,7 @@ fn default_pins() -> Vec<AppInfo> {
             pins.push(pin(e));
         }
     }
-    pins.push(AppInfo { name: "Settings".into(), path: "nectar-settings".into(), icon: None, is_running: false, hwnd: None, executable: None, all_hwnds: None, args: None });
+    pins.push(AppInfo { name: "Settings".into(), path: "doruk-settings".into(), icon: None, is_running: false, hwnd: None, executable: None, all_hwnds: None, args: None });
     pins
 }
 
@@ -1043,7 +1043,7 @@ pub fn shelf_drag_icon() -> Option<String> {
 
 #[tauri::command]
 pub fn shelf_text_file(text: String) -> Option<String> {
-    let dir = std::env::temp_dir().join("nectar-shelf");
+    let dir = std::env::temp_dir().join("doruk-shelf");
     std::fs::create_dir_all(&dir).ok()?;
     let path = dir.join(format!("text-{}.txt", crate::utils::get_now_ms()));
     std::fs::write(&path, text).ok()?;
@@ -1248,7 +1248,7 @@ pub fn get_network_speed() -> Result<(u64, u64), String> {
 
 #[tauri::command]
 pub async fn get_ping_ms(app: AppHandle) -> Option<u32> {
-    let target = get_setting_str(&app, "nectar-ping-host").unwrap_or_else(|| "1.1.1.1:443".to_string());
+    let target = get_setting_str(&app, "doruk-ping-host").unwrap_or_else(|| "1.1.1.1:443".to_string());
     tauri::async_runtime::spawn_blocking(move || {
         use std::net::{TcpStream, ToSocketAddrs};
         let addr = target.to_socket_addrs().ok()?.next()?;
@@ -1318,12 +1318,12 @@ pub fn write_settings(app: &AppHandle, settings: &HashMap<String, serde_json::Va
 }
 
 const PLACEMENT_KEYS: [&str; 6] = [
-    "nectar-scale",
-    "nectar-dock-monitor-mode",
-    "nectar-dock-monitor-id",
-    "nectar-notch-monitor-mode",
-    "nectar-notch-monitor-id",
-    "nectar-dock-mode",
+    "doruk-scale",
+    "doruk-dock-monitor-mode",
+    "doruk-dock-monitor-id",
+    "doruk-notch-monitor-mode",
+    "doruk-notch-monitor-id",
+    "doruk-dock-mode",
 ];
 
 #[tauri::command]
@@ -1334,10 +1334,10 @@ pub fn save_setting(app: AppHandle, key: String, value: serde_json::Value) -> Re
     crate::utils::replace_settings_cache(settings);
     let _ = app.emit("settings-changed", serde_json::json!({ "key": &key, "value": &value }));
 
-    if key == "nectar-language" {
+    if key == "doruk-language" {
         crate::i18n::refresh_tray_labels(&app);
     }
-    if key == "nectar-linux-hide-panel" && value.as_str() == Some("false") {
+    if key == "doruk-linux-hide-panel" && value.as_str() == Some("false") {
         crate::panel::set_visible(true);
     }
     if PLACEMENT_KEYS.contains(&key.as_str()) {
@@ -1345,7 +1345,7 @@ pub fn save_setting(app: AppHandle, key: String, value: serde_json::Value) -> Re
         tauri::async_runtime::spawn(async move {
             crate::services::position_notch(&app2);
             if dock_enabled(&app2) {
-                let mode = get_setting_str(&app2, "nectar-dock-mode").unwrap_or_else(|| "smart".into());
+                let mode = get_setting_str(&app2, "doruk-dock-mode").unwrap_or_else(|| "smart".into());
                 crate::services::position_dock(&app2, &mode);
             }
             crate::services::sync_overlay(&app2);
@@ -1421,21 +1421,21 @@ pub fn restore_and_exit(app: &AppHandle) {
 }
 
 #[tauri::command]
-pub async fn quit_nectar(handle: AppHandle) {
+pub async fn quit_doruk(handle: AppHandle) {
     restore_and_exit(&handle);
 }
 
 #[tauri::command]
-pub async fn restart_nectar(handle: AppHandle) {
+pub async fn restart_doruk(handle: AppHandle) {
     SHUTTING_DOWN.store(true, Ordering::Relaxed);
-    std::env::set_var("NECTAR_RESTARTING", "1");
+    std::env::set_var("DORUK_RESTARTING", "1");
     handle.restart();
 }
 
 #[tauri::command]
-pub async fn uninstall_nectar(handle: AppHandle) -> Result<(), String> {
+pub async fn uninstall_doruk(handle: AppHandle) -> Result<(), String> {
     let _ = handle;
-    Err("On Linux, remove Doruk with your package manager (for example: sudo apt remove nectar).".into())
+    Err("On Linux, remove Doruk with your package manager (for example: sudo apt remove doruk).".into())
 }
 
 #[tauri::command]

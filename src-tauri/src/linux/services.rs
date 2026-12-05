@@ -96,8 +96,8 @@ pub fn primary_monitor(_app: &AppHandle) -> Option<Mon> {
 }
 
 pub fn monitor_for(app: &AppHandle, kind: &str) -> Option<Mon> {
-    let key = if kind == "dock" { "nectar-dock-monitor-id" } else { "nectar-notch-monitor-id" };
-    let mode_key = if kind == "dock" { "nectar-dock-monitor-mode" } else { "nectar-notch-monitor-mode" };
+    let key = if kind == "dock" { "doruk-dock-monitor-id" } else { "doruk-notch-monitor-id" };
+    let mode_key = if kind == "dock" { "doruk-dock-monitor-mode" } else { "doruk-notch-monitor-mode" };
     if crate::utils::setting_str(mode_key).as_deref() == Some("specific") {
         if let Some(id) = crate::utils::setting_str(key) {
             if let Some(m) = monitors().into_iter().find(|m| monitor_id(m) == id) {
@@ -126,7 +126,7 @@ pub fn position_notch(app: &AppHandle) {
     let Some(win) = app.get_webview_window("main") else { return };
     let Some(m) = monitor_for(app, "notch") else { return };
     let (pos, size, scale) = (*m.position(), *m.size(), m.scale_factor());
-    let height = (420.0 * crate::utils::get_nectar_scale(app) * scale) as u32;
+    let height = (420.0 * crate::utils::get_doruk_scale(app) * scale) as u32;
     let _ = win.set_size(tauri::PhysicalSize::new(size.width, height));
     let _ = win.set_position(tauri::PhysicalPosition::new(pos.x, pos.y));
     let _ = win.set_always_on_top(true);
@@ -146,7 +146,7 @@ pub fn position_dock(app: &AppHandle, mode: &str) {
     show_click_through(&win);
     refresh_window_rect(&win);
 
-    let reserve = if mode == "fixed" { (56.0 * crate::utils::get_nectar_scale(app) * scale) as u32 } else { 0 };
+    let reserve = if mode == "fixed" { (56.0 * crate::utils::get_doruk_scale(app) * scale) as u32 } else { 0 };
     let (start_x, end_x) = (pos.x.max(0) as u32, (pos.x + size.width as i32 - 1).max(0) as u32);
     // Strut is relative to the whole X screen, so the bottom value counts from its edge.
     let screen_h = crate::x11::x().map(|x| x.height as i32).unwrap_or(size.height as i32);
@@ -203,7 +203,7 @@ fn set_ignore(app: &AppHandle, label: &'static str, ignore: bool) {
             return;
         }
         if w.set_ignore_cursor_events(ignore).is_ok() {
-            if std::env::var_os("NECTAR_HIT_DEBUG").is_some() {
+            if std::env::var_os("DORUK_HIT_DEBUG").is_some() {
                 crate::diagnostics::log(&format!("hit: {label} click-through={ignore} dock_rect={:?} notch_rect={:?} win={:?}",
                     DOCK_RECT.lock().ok().and_then(|g| *g), NOTCH_RECT.lock().ok().and_then(|g| *g), window_rect(label)));
             }
@@ -251,7 +251,7 @@ fn css_rect_to_physical(win_pos: (i32, i32), r: IntRect, scale: f64) -> (i32, i3
 }
 
 fn mode(kind: &str) -> String {
-    let (key, default) = if kind == "dock" { ("nectar-dock-mode", "smart") } else { ("nectar-notch-mode", "fixed") };
+    let (key, default) = if kind == "dock" { ("doruk-dock-mode", "smart") } else { ("doruk-notch-mode", "fixed") };
     crate::utils::setting_str(key).unwrap_or_else(|| default.into())
 }
 
@@ -284,7 +284,7 @@ fn process_pointer(app: &AppHandle, cx: i32, cy: i32, mask: u16, now: i64, mon: 
                 }
             }
         }
-        let narrow = crate::utils::setting_str("nectar-dock-edge-area").as_deref() == Some("narrow");
+        let narrow = crate::utils::setting_str("doruk-dock-edge-area").as_deref() == Some("narrow");
         let pad = (60.0 * scale) as i32;
         let over_span = !narrow || span.is_none_or(|(l, r)| cx >= l - pad && cx <= r + pad);
         let at_bottom = cy >= my + mh - (8.0 * scale) as i32 && cx >= mx && cx <= mx + mw && over_span;
@@ -303,7 +303,7 @@ fn process_pointer(app: &AppHandle, cx: i32, cy: i32, mask: u16, now: i64, mon: 
         }
         emit_changed(app, "dock-edge-hover", Some("dock"), now < DOCK_EXPIRY.load(Ordering::Relaxed));
         let ignore = fullscreen || (!interactive && !menu_open && !DOCK_IS_DRAGGING.load(Ordering::Relaxed));
-        if std::env::var_os("NECTAR_HIT_DEBUG").is_some() {
+        if std::env::var_os("DORUK_HIT_DEBUG").is_some() {
             crate::diagnostics::log(&format!("dock cursor=({cx},{cy}) interactive={interactive} span={span:?} fs={fullscreen} ignore={ignore}"));
         }
         set_ignore(app, "dock", ignore);
@@ -317,7 +317,7 @@ fn process_pointer(app: &AppHandle, cx: i32, cy: i32, mask: u16, now: i64, mon: 
         let notch_mode = mode("notch");
         let suppressed = fullscreen && notch_mode != "fixed";
         let hovered = !suppressed && NOTCH_HOVERED.load(Ordering::Relaxed);
-        let narrow = crate::utils::setting_str("nectar-notch-edge-area").as_deref() == Some("narrow");
+        let narrow = crate::utils::setting_str("doruk-notch-edge-area").as_deref() == Some("narrow");
         let rect = window_rect("main").and_then(|(wx, wy, _, _)| {
             NOTCH_RECT.lock().ok().and_then(|g| *g).map(|r| ((wx, wy), r))
         });
@@ -340,7 +340,7 @@ fn process_pointer(app: &AppHandle, cx: i32, cy: i32, mask: u16, now: i64, mon: 
         } else if TOP_EDGE_ARMED.load(Ordering::Relaxed) {
             true
         } else {
-            let dwell = crate::utils::setting_str("nectar-notch-edge-delay").and_then(|v| v.parse::<i64>().ok()).unwrap_or(150).clamp(0, 2000);
+            let dwell = crate::utils::setting_str("doruk-notch-edge-delay").and_then(|v| v.parse::<i64>().ok()).unwrap_or(150).clamp(0, 2000);
             let entered = TOP_EDGE_ENTER.load(Ordering::Relaxed);
             if dwell == 0 || (entered != 0 && now - entered >= dwell) {
                 TOP_EDGE_ARMED.store(true, Ordering::Relaxed);
@@ -391,14 +391,14 @@ fn process_pointer(app: &AppHandle, cx: i32, cy: i32, mask: u16, now: i64, mon: 
         (mx + (x * scale) as i32, my + (y * scale) as i32, (w * scale) as i32, (h * scale) as i32)
     });
     let in_mixer = mixer.is_some_and(|r| in_rect(cx, cy, r));
-    let ns = crate::utils::get_nectar_scale(app) * scale;
+    let ns = crate::utils::get_doruk_scale(app) * scale;
     let (cw, ch) = ((42.0 * ns) as i32, (196.0 * ns) as i32);
     let card = |right: bool| (if right { mx + mw - cw } else { mx }, my + mh / 2 - ch / 2, cw, ch);
     let side_right = |key: &str, default: &str| crate::utils::setting_str(key).unwrap_or_else(|| default.into()) == "right";
-    let volume_right = side_right("nectar-volume-side", "left");
-    let brightness_right = side_right("nectar-brightness-side", "right");
+    let volume_right = side_right("doruk-volume-side", "left");
+    let brightness_right = side_right("doruk-brightness-side", "right");
     if !fullscreen {
-        let dwell = crate::utils::setting_str("nectar-edge-delay").and_then(|v| v.parse::<i64>().ok()).unwrap_or(300).clamp(0, 3000);
+        let dwell = crate::utils::setting_str("doruk-edge-delay").and_then(|v| v.parse::<i64>().ok()).unwrap_or(300).clamp(0, 3000);
         let at_edge = |right: bool| cy >= my && cy <= my + mh && if right { cx >= mx + mw - 8 && cx <= mx + mw } else { cx >= mx && cx <= mx + 8 };
         let vol_enter = if volume_right { &RIGHT_ENTER } else { &LEFT_ENTER };
         let over_card = now < VOLUME_EXPIRY.load(Ordering::Relaxed) && in_rect(cx, cy, card(volume_right));

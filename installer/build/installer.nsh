@@ -1,8 +1,8 @@
-; Custom NSIS behavior for the Nectar installer, wired in via Tauri's own
+; Custom NSIS behavior for the Doruk installer, wired in via Tauri's own
 ; `bundle.windows.nsis.installerHooks` config (tauri.conf.json) — NOT
 ; electron-builder, which turned out to be architecturally unable to wrap a
 ; native (non-Electron) executable correctly. Tauri's bundler builds the
-; real installer around the actual compiled nectar.exe; this file only adds
+; real installer around the actual compiled doruk.exe; this file only adds
 ; extra window styling on top of that, it doesn't replace any of Tauri's own
 ; install/uninstall logic.
 ;
@@ -22,7 +22,7 @@
 ; WS_CHILD definitions, confirmed by fetching Tauri's real template from
 ; github.com/tauri-apps/tauri and testing against it directly, not guessed.
 ; What is NOT verified: an actual `tauri build` run producing a real
-; installer with the real nectar.exe (no cargo/rustc in this environment),
+; installer with the real doruk.exe (no cargo/rustc in this environment),
 ; or how the buttons actually look/behave on screen — expect to check sizes/
 ; positions once you can run a real build.
 
@@ -102,14 +102,14 @@ FunctionEnd
 !macro NSIS_HOOK_PREINSTALL
   ${GetSize} "$INSTDIR" "/M=uninstall.exe /S=0K /G=0" $0 $1 $2
   ${If} $0 > 1024
-    CopyFiles /SILENT "$INSTDIR\uninstall.exe" "$TEMP\nectar-uninstall.keep"
+    CopyFiles /SILENT "$INSTDIR\uninstall.exe" "$TEMP\doruk-uninstall.keep"
   ${EndIf}
 !macroend
 
 !macro NSIS_HOOK_POSTINSTALL
-  ${If} ${FileExists} "$TEMP\nectar-uninstall.keep"
-    CopyFiles /SILENT "$TEMP\nectar-uninstall.keep" "$INSTDIR\uninstall.exe"
-    Delete "$TEMP\nectar-uninstall.keep"
+  ${If} ${FileExists} "$TEMP\doruk-uninstall.keep"
+    CopyFiles /SILENT "$TEMP\doruk-uninstall.keep" "$INSTDIR\uninstall.exe"
+    Delete "$TEMP\doruk-uninstall.keep"
     WriteRegStr SHCTX "${UNINSTKEY}" "UninstallString" "$\"$INSTDIR\uninstall.exe$\" --uninstall"
   ${Else}
     Delete "$INSTDIR\uninstall.exe"
