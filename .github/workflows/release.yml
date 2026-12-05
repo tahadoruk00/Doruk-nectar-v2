@@ -161,8 +161,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
-          OLD="nectar_${VERSION}_x64-setup.exe"
-          NEW="nectar_${VERSION}_x64-updater.exe"
+          OLD="doruk_${VERSION}_x64-setup.exe"
+          NEW="doruk_${VERSION}_x64-updater.exe"
           mkdir -p updater-rename
           gh release download "${{ github.ref_name }}" -p "$OLD" -p latest.json -D updater-rename --clobber
           mv "updater-rename/$OLD" "updater-rename/$NEW"
@@ -181,7 +181,7 @@ jobs:
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           cd src-tauri/target/release
-          7z a "Doruk-${VERSION}-portable-windows-x64.zip" nectar.exe
+          7z a "Doruk-${VERSION}-portable-windows-x64.zip" doruk.exe
           mv "Doruk-${VERSION}-portable-windows-x64.zip" "$GITHUB_WORKSPACE/"
 
       - name: Upload portable build to release
@@ -199,7 +199,7 @@ jobs:
       - name: Package installer payload
         shell: pwsh
         run: |
-          Compress-Archive -Path "src-tauri/target/release/nectar.exe" -DestinationPath "installer-app/src-tauri/payload.zip" -Force
+          Compress-Archive -Path "src-tauri/target/release/doruk.exe" -DestinationPath "installer-app/src-tauri/payload.zip" -Force
 
       - name: Install installer-app dependencies
         working-directory: installer-app
@@ -216,5 +216,5 @@ jobs:
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           OUT="Doruk-Setup-${VERSION}.exe"
-          cp "installer-app/src-tauri/target/release/nectar-installer.exe" "$OUT"
+          cp "installer-app/src-tauri/target/release/doruk-installer.exe" "$OUT"
           gh release upload "${{ github.ref_name }}" "$OUT" --clobber

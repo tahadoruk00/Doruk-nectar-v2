@@ -1,4 +1,4 @@
-# Nectar installer
+# Doruk installer
 
 A second, self-contained Tauri v2 app — not NSIS. This is what users actually
 download and run to install Nectar. It's a real webview, so the UI is plain

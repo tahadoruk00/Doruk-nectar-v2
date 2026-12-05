@@ -3500,7 +3500,7 @@ const PROTECTED_PROCESS_NAMES: &[&str] = &[
     "smss.exe",
     "explorer.exe",
     "dwm.exe",
-    "nectar.exe",
+    "doruk.exe",
 ];
 
 #[tauri::command]

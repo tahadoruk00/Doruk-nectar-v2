@@ -82,10 +82,10 @@ fn remove_logon_task() {
 
 fn stop_running_nectar() {
     let not_self = format!("PID ne {}", std::process::id());
-    let filters = ["/FI", "IMAGENAME eq nectar.exe", "/FI", not_self.as_str()];
+    let filters = ["/FI", "IMAGENAME eq doruk.exe", "/FI", not_self.as_str()];
 
     let still_running = || {
-        run_hidden("tasklist", &filters).is_some_and(|out| out.to_lowercase().contains("nectar.exe"))
+        run_hidden("tasklist", &filters).is_some_and(|out| out.to_lowercase().contains("doruk.exe"))
     };
 
     let _ = run_hidden("taskkill", &filters);
@@ -139,7 +139,7 @@ fn remove_registry(all_users: bool) {
 }
 
 // Files Nectar itself puts in the install folder (the payload is just nectar.exe)
-const APP_FILES: &[&str] = &["nectar.exe", "uninstall.exe", ".install-scope"];
+const APP_FILES: &[&str] = &["doruk.exe", "uninstall.exe", ".install-scope"];
 
 // True when the folder belongs to Nectar alone and can be removed as a whole
 fn is_dedicated_install_dir(dir: &Path) -> bool {
@@ -287,7 +287,7 @@ mod tests {
     #[test]
     fn shared_folder_cleanup_only_targets_app_files() {
         let cmd = remove_app_files_command(Path::new(r"D:\Apps"), r"HKCU:\RunOnce");
-        assert!(cmd.contains(r"'D:\Apps\nectar.exe'"));
+        assert!(cmd.contains(r"'D:\Apps\doruk.exe'"));
         assert!(cmd.contains(r"'D:\Apps\uninstall.exe'"));
         assert!(!cmd.contains("-Recurse"));
         assert!(!cmd.contains("rd /s"));

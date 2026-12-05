@@ -1,8 +1,8 @@
 [package]
-name = "nectar-installer"
+name = "doruk-installer"
 version = "1.11.1"
-description = "Nectar installer"
-authors = ["kua8"]
+description = "Doruk installer"
+authors = ["tahadoruk00"]
 edition = "2021"
 license = "GPL-3.0-only"
 

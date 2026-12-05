@@ -49,7 +49,7 @@ export function mockRunInstall(): Promise<string> {
     { stage: "shortcuts", message: "Creating shortcuts..." },
     { stage: "registry", message: "Registering with Windows..." },
     { stage: "done", message: "Done" },
-  ]).then(() => String.raw`C:\Users\Preview\AppData\Local\Programs\Doruk\nectar.exe`);
+  ]).then(() => String.raw`C:\Users\Preview\AppData\Local\Programs\Doruk\doruk.exe`);
 }
 
 export function mockRunUninstall(): Promise<void> {

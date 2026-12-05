@@ -3524,7 +3524,7 @@ pub unsafe extern "system" fn enum_windows_proc(hwnd: HWND, lparam: LPARAM) -> B
                         return true.into();
                     }
 
-                    if (lowercase_path.contains("nectar.exe") && title != "Settings") ||
+                    if (lowercase_path.contains("doruk.exe") && title != "Settings") ||
                        (lowercase_path.contains("conhost.exe")
                            && !(window_class == "ConsoleWindowClass" && crate::utils::setting_flag("nectar-dock-console-windows"))) ||
                        (lowercase_path.contains("explorer.exe") && !is_explorer_window) ||
@@ -4165,7 +4165,7 @@ mod tests {
         }
         assert!(!is_windows_shell_launcher_process(r"C:\Windows\explorer.exe"));
         assert!(!is_windows_shell_launcher_process(r"C:\Tools\SearchAppHelper.exe"));
-        assert!(!is_windows_shell_launcher_process(r"C:\Program Files\Nectar\nectar.exe"));
+        assert!(!is_windows_shell_launcher_process(r"C:\Program Files\Doruk\doruk.exe"));
     }
 
     #[test]
